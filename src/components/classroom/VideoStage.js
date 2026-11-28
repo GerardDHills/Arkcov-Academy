@@ -63,11 +63,14 @@ export default function VideoStage({ getAccess, label = 'Class video', recorded 
   const callRef = useRef(null);
   const [state, setState] = useState('idle'); // idle | joining | joined | off | error
   const [err, setErr] = useState('');
+  // Daily's pre-join screen lives inside the frame; hide our placeholder once the frame is up
+  // so its Join button can be clicked (call.join() resolves only after that click).
+  const [frameLoaded, setFrameLoaded] = useState(false);
 
   useEffect(() => () => { callRef.current?.destroy(); callRef.current = null; }, []);
 
   const join = async () => {
-    setState('joining'); setErr('');
+    setState('joining'); setErr(''); setFrameLoaded(false);
     try {
       const access = await getAccess();
       if (!access?.configured) { setState('off'); return; }
@@ -80,6 +83,7 @@ export default function VideoStage({ getAccess, label = 'Class video', recorded 
         theme: THEME,
       });
       callRef.current = call;
+      call.on('loaded', () => setFrameLoaded(true));
       call.on('left-meeting', () => { call.destroy(); callRef.current = null; setState('idle'); onLeft?.(); });
       await call.join({ url: access.url, token: access.token });
       setState('joined');
@@ -99,8 +103,8 @@ export default function VideoStage({ getAccess, label = 'Class video', recorded 
   return (
     <div style={{ position: 'relative', aspectRatio: '16 / 9', maxHeight: '54vh', minHeight: 260, width: '100%', borderRadius: 16, overflow: 'hidden', border: '1px solid rgba(230,194,122,.26)', background: 'radial-gradient(120% 120% at 50% 0%, #13224a 0%, #050a1a 70%)' }}>
       <div ref={box} style={{ position: 'absolute', inset: 0, display: state === 'joined' || state === 'joining' ? 'block' : 'none' }} />
-      {state !== 'joined' && (
-        <div style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', textAlign: 'center', padding: 24 }}>
+      {state !== 'joined' && !(state === 'joining' && frameLoaded) && (
+        <div style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', textAlign: 'center', padding: 24, pointerEvents: state === 'joining' ? 'none' : 'auto' }}>
           <div style={{ maxWidth: 420, display: 'grid', gap: 14, justifyItems: 'center' }}>
             <span style={{ width: 64, height: 64, borderRadius: '50%', display: 'grid', placeItems: 'center', border: '1px solid rgba(230,194,122,.5)', color: '#E6C27A', boxShadow: '0 0 40px rgba(201,151,63,.25)' }}>
               <Icon name="video" size={28} />
