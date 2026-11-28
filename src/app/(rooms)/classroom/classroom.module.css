@@ -34,3 +34,9 @@
 .roomIn small { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #E6C27A; }
 .roomIn b { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; line-height: 1.15; }
 .roomIn em { font-style: normal; font-size: 12.5px; color: rgba(246, 238, 223, 0.7); }
+
+.quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.quick a { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; padding: 10px 16px; border-radius: 999px; text-decoration: none; color: #F6EEDF; background: rgba(10, 18, 42, 0.6); border: 1px solid rgba(230, 194, 122, 0.4); backdrop-filter: blur(10px); }
+.quick a:hover { border-color: #E6C27A; }
+.quick .quickMain { color: #0E1A3A; background: linear-gradient(180deg, #E6C27A, #C9973F); border-color: transparent; }
+.quick .quickFaculty { border-color: rgba(232, 138, 134, 0.6); }
