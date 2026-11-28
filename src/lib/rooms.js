@@ -86,6 +86,8 @@ export const ROOMS = [
     'an elegant adult primary care exam room with an exam table, a blood pressure cuff on the wall, a desk with a computer, bookshelves, large window with city view, navy and cream with gold accents, calm daylight, no people'),
   R('teaching-hospital', 'reproductive-health-clinic', 'Reproductive Health Clinic', 'Cases', 'reproductive-health-clinic', "Women's and men's reproductive health cases, from puberty to pregnancy and beyond.",
     'a calm, respectful modern reproductive health clinic consultation room with two armchairs, a desk with a simple anatomical model, an exam table behind a soft curtain, plants and natural light, navy and cream with gold accents, private and welcoming, no people'),
+  R('teaching-hospital', 'simulation-center', 'Simulation Center', 'Simulation', 'simulation-center', 'Talk with simulated patients and families out loud. A hidden case, a live encounter and a score at the end.',
+    'an elegant modern medical simulation center classroom with a hospital exam bed, patient monitor, a gold-trimmed one-way observation window, navy wall panels, crimson chairs, warm light, no people'),
   R('teaching-hospital', 'behavioral-health-center', 'Mind & Wellness Center', 'Cases', 'behavioral-health-center', 'Mental health cases: depression, anxiety, trauma, ADHD and safety planning.',
     'a serene behavioral health counseling room with a comfortable sofa and armchair, soft lamps, plants, a window with garden view, calming artwork, navy and cream with gold accents, peaceful and safe, no people'),
 ];
