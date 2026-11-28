@@ -67,6 +67,7 @@ export default function Studio({ params }) {
         <p className={r.lede}>{program.description}</p>
         <div className={s.heroActions}>
           {program.slug === 'superpower-studio' && <Link href="/superpower" className={r.btn}>Take the Social Superpower Assessment <Icon name="arrow" size={17} /></Link>}
+          {program.slug === 'simulation-center' && <Link href="/sim" className={r.btn}>Enter the Simulation Center <Icon name="arrow" size={17} /></Link>}
           {live && <Link href={`/live/${live.id}`} className={r.btn}><span className={`${r.tag} ${r.live}`} style={{ padding: '2px 8px' }}>Live</span> Join the live class</Link>}
           {empty ? null : d.enrolled ? (
             nextStep && <Link href={`/classroom/${program.slug}/${nextStep.id}`} className={live ? r.btnGhost : r.btn}>{progress.done ? 'Continue the path' : 'Begin the path'} <Icon name="arrow" size={17} /></Link>
@@ -93,6 +94,7 @@ export default function Studio({ params }) {
               <div className={s.emptyPath}>
                 <Icon name="sparkle" size={28} />
                 {program.slug === 'superpower-studio' && <Link href="/superpower" className={`${r.btn} ${r.small}`}>Start the assessment</Link>}
+                {program.slug === 'simulation-center' && <Link href="/sim" className={`${r.btn} ${r.small}`}>Start a simulation</Link>}
                 <b>{program.slug === 'superpower-studio' ? 'Start with the assessment above. More lessons are coming.' : 'Curriculum is being written for this room'}</b>
                 <span>{me.canBuild ? 'Add films, readings, activities, evaluations and simulations in the Lesson Builder. They appear here in the order you set.' : 'Lessons, live classes and activities will open here soon.'}</span>
                 {me.canBuild && <Link href={`/teach/build/${program.slug}`} className={`${r.btn} ${r.small}`}>Open the Lesson Builder</Link>}

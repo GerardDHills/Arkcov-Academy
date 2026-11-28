@@ -12,6 +12,7 @@ const memberLinks = [
   { href: '/classroom', label: 'Virtual Classrooms', icon: 'door' },
   { href: '/cases', label: 'Case Library', icon: 'stethoscope' },
   { href: '/atlas', label: 'Body Atlas', icon: 'heart' },
+  { href: '/sim', label: 'Simulation Center', icon: 'stethoscope' },
   { href: '/passport', label: 'Cadet Passport', icon: 'award' },
   { href: '/superpower', label: 'Superpower Assessment', icon: 'sparkle' },
   { href: '/classroom/gaming-hall', label: 'Gaming Hall', icon: 'game' },
