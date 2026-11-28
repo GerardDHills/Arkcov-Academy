@@ -92,7 +92,7 @@ Score five areas (whole numbers):
 4. differential (0-25): explained to the patient/family a ranked list of possible causes; credit for naming the leading diagnosis (or a plain-language equivalent) and any can't-miss diagnoses; partial credit for reasonable alternatives.
 5. plan (0-15): told the patient/family a reasonable next step and plan that matches bestNextStep and stabilize (if any), including urgency when it is an emergency.
 
-Record your scoring with the submit_score tool. Give each area a whole number; the total is added up for you.`;
+Record your scoring by calling the submit_score tool exactly once, with no other reply. Give each area a whole number (no arithmetic or ranges); the total is added up for you.`;
 
 // The grade comes back through a tool call, so the API hands us a parsed object
 // instead of free text we have to parse (free text broke on things like "total":18+12+...).
@@ -145,7 +145,8 @@ export async function gradeSession({ key, transcript, events }) {
       max_tokens: 2000,
       system: RUBRIC,
       tools: [SCORE_TOOL],
-      tool_choice: { type: 'tool', name: 'submit_score' },
+      // This model rejects forced tool_choice ('tool'/'any'), so ask for the tool and fall back to text.
+      tool_choice: { type: 'auto' },
       messages: [{ role: 'user', content: `ANSWER KEY:\n${JSON.stringify(key)}\n\nEVENT LOG:\n${log}\n\nTRANSCRIPT:\n${convo || '(the cadet did not speak)'}` }],
     }),
   });
