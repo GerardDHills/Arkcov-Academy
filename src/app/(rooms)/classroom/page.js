@@ -27,6 +27,12 @@ export default function ClassroomDirectory() {
         <p className={r.eyebrow}>Virtual campus</p>
         <h1 className={r.title}>Virtual <em>Classrooms</em></h1>
         <p className={r.lede}>Every building on campus opens into its own rooms. Study at your own pace, join live classes with your faculty, run simulations, and earn your certificate of performance.</p>
+        <nav className={s.quick} aria-label="Go straight to">
+          <Link href="/sim" className={s.quickMain}><Icon name="stethoscope" size={18} /> Simulation Center</Link>
+          <Link href="/cases"><Icon name="book" size={17} /> Case Library</Link>
+          <Link href="/atlas"><Icon name="heart" size={17} /> Body Atlas</Link>
+          {data?.me?.isStaff && <Link href="/teach" className={s.quickFaculty}><Icon name="pen" size={17} /> Faculty: Teach</Link>}
+        </nav>
       </div>
 
       <div className={r.wrap} style={{ paddingBottom: 80 }}>
@@ -70,7 +76,7 @@ export default function ClassroomDirectory() {
                   <h2 className={s.h2}>{b.name} <span>{b.kind}</span></h2>
                   <div className={s.rooms}>
                     {rooms.map((p) => (
-                      <Link key={p.id} href={`/classroom/${p.slug}`} className={s.room}>
+                      <Link key={p.id} href={p.slug === 'simulation-center' ? '/sim' : `/classroom/${p.slug}`} className={s.room}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={p.art || '/classroom/healers-studio.jpg'} alt="" loading="lazy" />
                         <span className={s.roomIn}>
