@@ -92,15 +92,46 @@ Score five areas (whole numbers):
 4. differential (0-25): explained to the patient/family a ranked list of possible causes; credit for naming the leading diagnosis (or a plain-language equivalent) and any can't-miss diagnoses; partial credit for reasonable alternatives.
 5. plan (0-15): told the patient/family a reasonable next step and plan that matches bestNextStep and stabilize (if any), including urgency when it is an emergency.
 
-Return ONLY JSON:
-{"scores":{"history":n,"communication":n,"testing":n,"differential":n,"plan":n},
- "total":n,
- "match":"how close the cadet came to the case, one sentence",
- "leading_named":true|false,
- "strengths":["..."],
- "improve":["..."],
- "missed_questions":["up to 4 important questions they didn't ask"],
- "case_reveal":"two or three sentences revealing the diagnosis and the key clues, written to the cadet"}`;
+Record your scoring with the submit_score tool. Give each area a whole number; the total is added up for you.`;
+
+// The grade comes back through a tool call, so the API hands us a parsed object
+// instead of free text we have to parse (free text broke on things like "total":18+12+...).
+const SCORE_TOOL = {
+  name: 'submit_score',
+  description: "Record the cadet's scores and feedback for this encounter.",
+  input_schema: {
+    type: 'object',
+    properties: {
+      scores: {
+        type: 'object',
+        properties: {
+          history: { type: 'integer', minimum: 0, maximum: 25 },
+          communication: { type: 'integer', minimum: 0, maximum: 15 },
+          testing: { type: 'integer', minimum: 0, maximum: 20 },
+          differential: { type: 'integer', minimum: 0, maximum: 25 },
+          plan: { type: 'integer', minimum: 0, maximum: 15 },
+        },
+        required: ['history', 'communication', 'testing', 'differential', 'plan'],
+      },
+      match: { type: 'string', description: 'How close the cadet came to the case, one sentence.' },
+      leading_named: { type: 'boolean', description: 'Did the cadet name the leading diagnosis (or a plain-language equivalent)?' },
+      strengths: { type: 'array', items: { type: 'string' } },
+      improve: { type: 'array', items: { type: 'string' } },
+      missed_questions: { type: 'array', items: { type: 'string' }, description: "Up to 4 important questions they didn't ask." },
+      case_reveal: { type: 'string', description: 'Two or three sentences revealing the diagnosis and the key clues, written to the cadet.' },
+    },
+    required: ['scores', 'match', 'leading_named', 'strengths', 'improve', 'missed_questions', 'case_reveal'],
+  },
+};
+
+// Last-resort reader for a text reply: strips arithmetic like 18+12 and trailing commas.
+function looseJson(text) {
+  const m = text.match(/\{[\s\S]*\}/);
+  if (!m) throw new Error('Grader returned no score');
+  try { return JSON.parse(m[0]); } catch {
+    return JSON.parse(m[0].replace(/"total"\s*:\s*[^,}]*/g, '"total":0').replace(/,\s*([}\]])/g, '$1'));
+  }
+}
 
 export async function gradeSession({ key, transcript, events }) {
   if (!process.env.ANTHROPIC_API_KEY) return null;
@@ -111,21 +142,24 @@ export async function gradeSession({ key, transcript, events }) {
     headers: { 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
     body: JSON.stringify({
       model: GRADER_MODEL,
-      max_tokens: 1500,
+      max_tokens: 2000,
       system: RUBRIC,
+      tools: [SCORE_TOOL],
+      tool_choice: { type: 'tool', name: 'submit_score' },
       messages: [{ role: 'user', content: `ANSWER KEY:\n${JSON.stringify(key)}\n\nEVENT LOG:\n${log}\n\nTRANSCRIPT:\n${convo || '(the cadet did not speak)'}` }],
     }),
   });
   if (!r.ok) throw new Error(`Grader ${r.status}: ${(await r.text()).slice(0, 200)}`);
   const out = await r.json();
-  const text = (out.content || []).map((c) => c.text || '').join('');
-  const m = text.match(/\{[\s\S]*\}/);
-  if (!m) throw new Error('Grader returned no JSON');
-  const res = JSON.parse(m[0]);
+  const call = (out.content || []).find((c) => c.type === 'tool_use' && c.name === 'submit_score');
+  const res = call?.input && typeof call.input === 'object'
+    ? { ...call.input }
+    : looseJson((out.content || []).map((c) => c.text || '').join(''));
   const s = res.scores || {};
   const cap = { history: 25, communication: 15, testing: 20, differential: 25, plan: 15 };
   for (const k of Object.keys(cap)) s[k] = Math.max(0, Math.min(cap[k], Math.round(Number(s[k]) || 0)));
   res.scores = s;
   res.total = Object.values(s).reduce((a, b) => a + b, 0);
+  for (const k of ['strengths', 'improve', 'missed_questions']) if (!Array.isArray(res[k])) res[k] = [];
   return res;
 }

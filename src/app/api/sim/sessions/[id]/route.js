@@ -3,9 +3,11 @@ import { getViewer, notify, siteUrl } from '@/lib/classroom';
 import { json, fail } from '@/lib/classroomApi';
 import { sessionForViewer } from '@/lib/sim/access';
 import { castList } from '@/lib/sim/cast';
-import { doorNote } from '@/lib/sim/script';
+import { doorNote, answerKey } from '@/lib/sim/script';
+import { gradeSession } from '@/lib/sim/service';
 
 export const dynamic = 'force-dynamic';
+export const maxDuration = 60;
 
 export async function GET(req, { params }) {
   const me = await getViewer();
@@ -41,5 +43,28 @@ export async function PUT(req, { params }) {
   if (s.guardian_email) {
     await notify({ to: s.guardian_email, subject: `Faculty feedback for ${s.cadet_name || 'your cadet'}`, body: `${me.name || 'An Arkcov faculty member'} reviewed ${s.cadet_name || 'your cadet'}'s Simulation Center session and left this feedback:\n\n${text}\n\nSee the session: ${link}`, kind: 'sim_feedback', refId: s.id });
   }
+  return json({ ok: true });
+}
+
+// Score again from the saved transcript (for sessions whose automatic scoring failed).
+export async function POST(req, { params }) {
+  const me = await getViewer();
+  if (!me) return fail('Please log in.', 401);
+  const s = await sessionForViewer(params.id, me);
+  if (!s) return fail('Not found.', 404);
+  if (s.user_id !== me.id && !me.isStaff) return fail('Not allowed.', 403);
+  if (s.status === 'graded') return json({ ok: true });
+  if (s.status !== 'ended') return fail('This session has not ended yet.', 409);
+  const transcript = Array.isArray(s.transcript) ? s.transcript : [];
+  const events = Array.isArray(s.result?.events) ? s.result.events : [];
+  let result = null;
+  try {
+    result = await gradeSession({ key: answerKey(s.case_data), transcript, events });
+  } catch (e) {
+    return fail(`Scoring failed again (${String(e.message).slice(0, 200)}).`, 502);
+  }
+  if (!result) return fail('Scoring is not connected yet.', 503);
+  result.events = events;
+  await sql`UPDATE sim_sessions SET status = 'graded', result = ${JSON.stringify(result)}, score = ${result.total} WHERE id = ${s.id}`;
   return json({ ok: true });
 }

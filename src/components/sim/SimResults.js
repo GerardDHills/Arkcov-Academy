@@ -18,6 +18,8 @@ export default function SimResults({ id }) {
   const [fb, setFb] = useState('');
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [rescoring, setRescoring] = useState(false);
+  const [rescoreErr, setRescoreErr] = useState('');
 
   const load = () => fetch(`/api/sim/sessions/${id}`).then(async (r) => {
     const d = await r.json();
@@ -32,6 +34,14 @@ export default function SimResults({ id }) {
     const r = await fetch(`/api/sim/sessions/${id}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ feedback: fb }) });
     setSaving(false);
     if (r.ok) { setSaved(true); load(); } else setError((await r.json()).error || 'Could not save.');
+  };
+
+  const rescore = async () => {
+    setRescoring(true); setRescoreErr('');
+    const r = await fetch(`/api/sim/sessions/${id}`, { method: 'POST' });
+    const d = await r.json().catch(() => ({}));
+    setRescoring(false);
+    if (r.ok) load(); else setRescoreErr(d.error || 'Scoring failed again.');
   };
 
   if (error) return <div className={s.page}><div className={`${s.wrap} ${s.top}`}><p className={s.warn}>{error}</p><Link href="/sim">Back to the Simulation Center</Link></div></div>;
@@ -67,7 +77,15 @@ export default function SimResults({ id }) {
           </div>
         </div>
 
-        {!graded && <p className={s.warn}>{r.error ? `This session couldn’t be scored automatically (${r.error}).` : 'Scoring is not available yet.'} Your transcript is saved{x.record ? ' and a mentor can still review it' : ''}.</p>}
+        {!graded && (
+          <div className={s.warn}>
+            <p>{r.error ? 'This session couldn’t be scored automatically.' : 'Scoring is not available yet.'} Your transcript is saved{x.record ? ' and a mentor can still review it' : ''}.</p>
+            {r.error && x.status === 'ended' && x.transcript.length > 0 && (me.isOwner || me.isStaff) && (
+              <p style={{ marginTop: 10 }}><button type="button" className={s.primary} onClick={rescore} disabled={rescoring}>{rescoring ? 'Scoring…' : 'Score it now'}</button></p>
+            )}
+            {rescoreErr && <p>{rescoreErr}</p>}
+          </div>
+        )}
 
         {graded && (
           <>
