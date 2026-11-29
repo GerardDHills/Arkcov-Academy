@@ -29,6 +29,7 @@ export default function ClassroomDirectory() {
         <p className={r.lede}>Every building on campus opens into its own rooms. Study at your own pace, join live classes with your faculty, run simulations, and earn your certificate of performance.</p>
         <nav className={s.quick} aria-label="Go straight to">
           <Link href="/sim" className={s.quickMain}><Icon name="stethoscope" size={18} /> Simulation Center</Link>
+          <Link href="/walkthrough"><Icon name="map" size={17} /> Walk the campus</Link>
           <Link href="/cases"><Icon name="book" size={17} /> Case Library</Link>
           <Link href="/atlas"><Icon name="heart" size={17} /> Body Atlas</Link>
           {data?.me?.isStaff && <Link href="/teach" className={s.quickFaculty}><Icon name="pen" size={17} /> Faculty: Teach</Link>}

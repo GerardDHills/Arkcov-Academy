@@ -69,6 +69,12 @@ export default function DashboardPage() {
           <span><b>Take the campus tour</b><small>with {GUIDE.name}, {GUIDE.role.toLowerCase()}</small></span>
           <Icon name="play" size={18} />
         </button>
+        <Link href="/walkthrough" className={styles.guide}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/campus/img/campus-map.jpg" alt="" />
+          <span><b>Walk the campus</b><small>Step inside every building with {GUIDE.name}</small></span>
+          <Icon name="map" size={18} />
+        </Link>
         {resume && (
           <Link href={`/classroom/${resume.slug}`} className={styles.resume}>
             {/* eslint-disable-next-line @next/next/no-img-element */}

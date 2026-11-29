@@ -14,6 +14,7 @@ Use this to find any file instantly.
 | `/store/success` | `src/app/store/success/page.js` | Order confirmation and PDF download (`/api/store/download`, checks Stripe payment) | Public |
 | `/admin/store` | `src/app/(admin)/admin/store/page.js` | Upload the PDFs sold in the store to Vercel Blob (`/api/admin/store-files`) | Admin |
 | `/campus` | `public/campus/index.html` (rewrite in `next.config.js`) | Virtual campus at BodyWorld: aerial map, building pages (`/campus#learning-hall` etc.), uniforms, houses, roadmap | Public |
+| `/walkthrough` | `src/app/walkthrough/page.js` → `src/components/walkthrough/Walkthrough.js` (script, map positions and guides in `src/lib/walkthrough.js`) | Guided campus walkthrough: Nazareth walks the aerial map building by building; doors open each building's classrooms. `?guide=` picks the guide | Public (classrooms need login) |
 | `/login` | `src/app/login/page.js` | Login form | Public |
 | `/signup` | `src/app/signup/page.js` | Create account form | Public |
 | `/pricing` | `src/app/pricing/page.js` | Plan comparison + Stripe checkout | Public |
@@ -37,6 +38,11 @@ Use this to find any file instantly.
 | POST | `/api/auth/login` | `src/app/api/auth/login/route.js` | Verify password, set JWT cookie |
 | POST | `/api/auth/logout` | `src/app/api/auth/logout/route.js` | Clear JWT cookie |
 | GET | `/api/auth/me` | `src/app/api/auth/me/route.js` | Get current logged-in user |
+
+### Guide voice
+| Method | URL | File | What it does |
+|--------|-----|------|-------------|
+| GET | `/api/guide/voice/[guide]/[key]` | `src/app/api/guide/voice/[guide]/[key]/route.js` | Speaks one walkthrough script line in the guide's ElevenLabs voice; generated once, cached in Vercel Blob, then redirected to |
 
 ### Content
 | Method | URL | File | What it does |

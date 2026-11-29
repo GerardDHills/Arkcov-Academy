@@ -19,6 +19,10 @@ export function middleware(request) {
   const token = request.cookies.get('arkcov_token')?.value;
   const { pathname } = request.nextUrl;
 
+  // Art and media files under gated folders (e.g. /classroom/rooms/*.jpg) are
+  // public so the campus walkthrough can show them; pages and APIs stay gated.
+  if (/\.(?:jpe?g|png|webp|gif|svg|mp3|mp4|vtt)$/i.test(pathname)) return NextResponse.next();
+
   // Public routes — always accessible
   const publicRoutes = ['/', '/login', '/signup', '/pricing', '/api/auth/login', '/api/auth/signup', '/api/stripe/webhook', '/store'];
   const publicPrefixes = ['/pricing/', '/api/auth/', '/store/', '/api/store/'];

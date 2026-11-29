@@ -41,6 +41,11 @@ const PATHS = {
   record: 'M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z',
   pen: 'M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4',
   calendar: 'M4 6h16v15H4zM4 10h16M9 3v5M15 3v5',
+  sound: 'M4 9.5h4l5-4v13l-5-4H4v-5ZM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11',
+  mute: 'M4 9.5h4l5-4v13l-5-4H4v-5ZM17 9.5l5 5M22 9.5l-5 5',
+  map: 'M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20V6.5ZM9 4v13.5M15 6.5V20',
+  back: 'M19 12H5M11 6l-6 6 6 6',
+  pin: 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21ZM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z',
 };
 
 export default function Icon({ name, size = 20, strokeWidth = 1.7, className, title }) {
