@@ -108,7 +108,7 @@ export const NIA_SCREEN = makeCase({
   patient: { name: 'Efua Asante', age: '2 weeks', concern: 'Abnormal newborn screen', interests: [] },
   art: 'a young Black mother and father sitting together in a bright clinic room holding their sleeping 2-week-old baby girl wrapped in a yellow blanket, a hematologist sitting across from them gently explaining with a simple drawing of red blood cells, hopeful warm light',
   opening: {
-    scene: 'Efua was born healthy and went home on day two. Two weeks later the state lab calls: her newborn screen shows only hemoglobin F and S. Her parents, Kofi and Abena, come to the hematology clinic with a notebook full of questions.',
+    scene: 'Efua was born healthy and went home on day two. Two weeks later the state lab calls: her newborn screen shows only hemoglobin F and S. Her parents, Yaw and Abena, come to the hematology clinic with a notebook full of questions.',
     dialogue: 'We’re both healthy. How can our baby have sickle cell disease?',
     narrator: 'A newborn screen finds hidden disease before it causes harm. Today you get to explain genetics to a family.',
     narratorRole: 'Pediatric hematologist',
@@ -190,7 +190,7 @@ export const NIA_SCREEN = makeCase({
     science: 'Each person has two copies of the beta-globin gene. A single letter change makes sickle hemoglobin. One copy (trait) is usually harmless. Two copies cause sickle cell disease. When both parents carry trait, each child has a 1 in 4 chance of the disease, a 1 in 2 chance of trait and a 1 in 4 chance of neither.',
     pearl: 'Every baby in the United States is screened at birth for sickle cell disease. A fever of 38.5 °C (101.3 °F) or higher in a child with sickle cell disease is an emergency.',
     uncertainty: 'Gene therapies can now cure some patients, but access, cost and long-term results are still being studied.',
-    human: 'Kofi wondered if he should have been tested before starting a family. Good genetic counseling informs without blaming.',
+    human: 'Yaw wondered if he should have been tested before starting a family. Good genetic counseling informs without blaming.',
     closing: 'A screen is a promise to a family: we found it early, and we will walk with you.',
   },
   founder: 'Anchor case for Junior Unit 4 (Genes, Traits & Inheritance). Teaching point: Punnett square for two carriers; trait versus disease; newborn screening. Ideal for a live genetics case conference.',
