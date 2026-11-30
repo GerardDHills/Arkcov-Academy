@@ -16,6 +16,8 @@
 //
 // Every case seeds as a draft (reviewed = false) until faculty approve it.
 
+import { PORTRAITS } from './portraits';
+
 const qn = ([q, a, feedback, who]) => ({ q, a, feedback, ...(who ? { who } : {}) });
 const fd = ([label, value, flag = 'normal']) => ({ label, value, flag });
 const ch = ([label, feedback, preferred]) => ({ label, feedback, ...(preferred ? { preferred: true } : {}) });
@@ -28,7 +30,8 @@ const sp = ([label, why]) => ({ label, why });
 export const SYSTEMS = [
   'Emergency & Resuscitation', 'Newborn', 'Blood & Cancer', 'Heart & Circulation', 'Lungs & Breathing',
   'Digestive System', 'Kidneys & Urinary Tract', 'Hormones & Metabolism', 'Brain & Nerves',
-  'Infection & Immunity', 'Bones, Joints & Sports', 'Reproductive Health', 'Mind & Behavior', 'Child Protection',
+  'Infection & Immunity', 'Bones, Joints & Sports', 'Skin', 'Eyes, Ears, Nose & Throat', 'Genetics & Metabolism',
+  'Reproductive Health', 'Mind & Behavior', 'Child Protection',
 ];
 
 export function makeCase(c) {
@@ -122,7 +125,8 @@ export function makeCase(c) {
       patient: {
         name: c.patient.name, age: c.patient.age, concern: c.patient.concern,
         ...(c.patient.interests ? { interests: c.patient.interests } : {}),
-        scene: `/classroom/cases/${c.slug}.jpg`,
+        // Cases without a portrait yet show their clinic room.
+        scene: PORTRAITS.has(c.slug) ? `/classroom/cases/${c.slug}.jpg` : `/classroom/rooms/${c.room}.jpg`,
       },
       opening: c.opening,
       stages,
