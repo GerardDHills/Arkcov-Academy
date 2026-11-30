@@ -8,14 +8,14 @@ import { ROOMS } from '../src/lib/rooms.js';
 const dir = 'src/lib/cases';
 const skip = new Set(['kit.js', 'index.js', 'portraits.js']);
 const rooms = new Set(ROOMS.map((r) => r.slug));
-const errs = []; const codes = new Map(); const firsts = new Map(); let n = 0;
+const errs = []; const codes = new Map(); const firsts = new Map(); const all = []; let n = 0;
 const bad = (c, m) => errs.push(`${c.code || '?'} ${c.title || ''}: ${m}`);
 
 for (const f of readdirSync(dir).filter((x) => x.endsWith('.js') && !skip.has(x)).sort()) {
   const mod = await import(pathToFileURL(`${dir}/${f}`).href);
   for (const [name, c] of Object.entries(mod)) {
     if (!c || c.kind !== 'case') continue;
-    n += 1;
+    n += 1; all.push([c.code, c]);
     const d = c.data;
     if (codes.has(c.code)) bad(c, `duplicate code (also ${codes.get(c.code)})`); codes.set(c.code, `${f}:${name}`);
     const first = d.patient.name.replace(/^(Baby|Commander|Mrs\.|Mr\.|Dr\.) /, '').split(' ')[0];
@@ -49,6 +49,16 @@ for (const f of readdirSync(dir).filter((x) => x.endsWith('.js') && !skip.has(x)
         if (s.type === 'sequence' && m.steps.length < 3) bad(c, `act/${t} too few steps`);
       }
       if (s.type === 'labs') s.results.forEach((r) => { if (!['normal', 'abnormal', 'high', 'low', 'note'].includes(r.flag)) bad(c, `lab flag ${r.flag}`); });
+    }
+  }
+}
+// Summaries and openings should not name a different library patient.
+for (const [code, c] of all) {
+  const own = c.data.patient.name;
+  const text = `${c.summary} ${c.data.opening?.scene || ''}`;
+  for (const [first, other] of firsts) {
+    if (other !== code && !own.includes(first) && first.length > 2 && new RegExp(`\\b${first}(’s|\\b)`).test(text)) {
+      errs.push(`${code} ${c.title}: mentions ${first} (patient of ${other})`);
     }
   }
 }
