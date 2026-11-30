@@ -8,7 +8,7 @@ import { GUIDE, startTour } from '@/lib/tour';
 import styles from './dashboard.module.css';
 
 const quickLinks = [
-  { href: '/explore?type=course', icon: 'book', label: 'Courses', desc: 'Structured lessons, at your pace' },
+  { href: '/explore?type=course', icon: 'book', label: 'Video Lessons', desc: 'Watch-and-learn lessons, at your pace' },
   { href: '/explore?type=movie', icon: 'film', label: 'Movies', desc: 'Watch medical entertainment' },
   { href: '/explore?type=podcast', icon: 'mic', label: 'Podcasts', desc: 'Listen and learn' },
   { href: '/explore?type=tv_show', icon: 'tv', label: 'TV Shows', desc: 'Binge health science' },
@@ -89,6 +89,7 @@ export default function DashboardPage() {
         )}
         <div className={styles.doors}>
           {[
+            { href: '/courses', icon: 'cap', label: 'Your Courses', desc: 'Junior and Senior Cadet Programs, unit by unit' },
             { href: '/classroom', icon: 'door', label: 'Virtual Classrooms', desc: 'Every building and room on campus' },
             { href: '/cases', icon: 'stethoscope', label: 'Case Library', desc: 'Solve patient cases, from clinic to emergency' },
             { href: '/atlas', icon: 'heart', label: 'Body Atlas', desc: 'Anatomy to bedside, all connected' },

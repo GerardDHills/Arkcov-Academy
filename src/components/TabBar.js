@@ -8,9 +8,10 @@ import Icon from './Icon';
 import styles from './TabBar.module.css';
 
 // Bottom tab bar for signed-in cadets on phones: the five places they go most.
+// Classrooms are reached from Home, from each course session and from live links.
 const TABS = [
   { href: '/dashboard', label: 'Home', icon: 'home', match: ['/dashboard'] },
-  { href: '/classroom', label: 'Classrooms', icon: 'door', match: ['/classroom', '/live'] },
+  { href: '/courses', label: 'Courses', icon: 'book', match: ['/courses'] },
   { href: '/cases', label: 'Cases', icon: 'stethoscope', match: ['/cases'] },
   { href: '/atlas', label: 'Atlas', icon: 'heart', match: ['/atlas'] },
   { href: '/classroom/gaming-hall', label: 'Games', icon: 'game', match: ['/classroom/gaming-hall', '/play', '/games'] },

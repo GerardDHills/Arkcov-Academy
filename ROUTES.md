@@ -19,6 +19,11 @@ Use this to find any file instantly.
 | `/signup` | `src/app/signup/page.js` | Create account form | Public |
 | `/pricing` | `src/app/pricing/page.js` | Plan comparison + Stripe checkout | Public |
 | `/pricing/success` | `src/app/pricing/success/page.js` | Post-payment celebration | Public |
+| `/courses` | `src/app/(rooms)/courses/page.js` | Courses home: Junior and Senior Cadet Programs (curriculum in `src/lib/curriculum.js`) | Logged in |
+| `/courses/[program]` | `src/app/(rooms)/courses/[program]/page.js` | A program's units in order | Logged in |
+| `/courses/[program]/[unit]` | `src/app/(rooms)/courses/[program]/[unit]/page.js` | A unit: anchor patient, standards, 9 sessions by week | Logged in |
+| `/courses/[program]/[unit]/[session]` | `src/app/(rooms)/courses/[program]/[unit]/[session]/page.js` | A session's activities; progress via `/api/courses/progress` | Logged in |
+| `/cases/code/[code]` | `src/app/(rooms)/cases/code/[code]/page.js` | Stable link to a case by code (redirects to its room) | Logged in |
 | `/dashboard` | `src/app/(member)/dashboard/page.js` | Member home — stats, progress, quick links | Logged in |
 | `/explore` | `src/app/(member)/explore/page.js` | Browse all content (Netflix-style) | Logged in |
 | `/explore?type=movie` | Same file, filtered | Filter by content type | Logged in |
