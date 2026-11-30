@@ -54,4 +54,15 @@ for (const f of readdirSync(dir).filter((x) => x.endsWith('.js') && !skip.has(x)
 }
 console.log(`${n} cases checked, ${errs.length} problems`);
 errs.forEach((e) => console.log(' -', e));
-process.exit(errs.length ? 1 : 0);
+if (errs.length) process.exit(1);
+// Every exported case must be registered in index.js.
+{
+  const idx = readFileSync(`${dir}/index.js`, 'utf8');
+  const missing = [];
+  for (const f of readdirSync(dir).filter((x) => x.endsWith('.js') && !skip.has(x))) {
+    for (const m of readFileSync(`${dir}/${f}`, 'utf8').matchAll(/export const ([A-Z0-9_]+) = makeCase/g)) {
+      if (!new RegExp(`\\b${m[1]}\\b[^]*\\b${m[1]}\\b`).test(idx)) missing.push(`${f}:${m[1]}`);
+    }
+  }
+  if (missing.length) { console.log('Not registered in index.js:', missing.join(', ')); process.exit(1); }
+}
