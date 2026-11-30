@@ -89,3 +89,12 @@ a.session:hover { border-color: rgba(230, 194, 122, 0.6); transform: translateY(
   .unitSide { grid-column: 2; justify-items: start; }
   .actBody { padding-left: 18px; }
 }
+
+.video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  background: #0b1530;
+  margin: 4px 0 14px;
+}

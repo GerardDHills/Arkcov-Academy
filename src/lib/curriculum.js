@@ -18,6 +18,7 @@ export const RHYTHM = [
 
 export const ACTIVITY = {
   video: { label: 'Patient video', icon: 'film' },
+  explainer: { label: 'Video lesson', icon: 'film' },
   blackboard: { label: 'Blackboard lecture', icon: 'video' },
   lesson: { label: 'Lesson', icon: 'book' },
   atlas: { label: 'Atlas', icon: 'heart' },
@@ -45,7 +46,8 @@ const JUNIOR_U1_SESSIONS = [
     objectives: ['List what we need to learn to help Ama', 'Explain that every living thing is made of cells', 'Tell how better lenses led to the discovery of cells'],
     patient: 'Ama, 12, and her mom visit the Children’s Clinic. Ama is tired all the time, and her eyes look yellow sometimes.',
     activities: [
-      { slug: 'meet', kind: 'video', title: 'Meet Ama and her mom', minutes: 5, soon: true,
+      { slug: 'meet', kind: 'video', title: 'Why is Ama so tired?', minutes: 5,
+        video: '/videos/courses/u1-why-is-ama-so-tired.mp4', poster: '/images/posters/courses/u1-why-is-ama-so-tired.jpg',
         body: 'Ama falls asleep in class and can’t keep up in gym. Her mom has noticed her eyes turn yellow, especially when she is sick. Watch for clues and write down every question you have.' },
       { slug: 'need', kind: 'reflect', title: 'What do we need to know?', minutes: 10,
         body: 'Before you learn anything new, write three questions you would need answered to help Ama. Keep them. You will answer them by the end of the unit.' },
@@ -72,6 +74,9 @@ const JUNIOR_U1_SESSIONS = [
     objectives: ['Name the main parts of a cell and the job of each', 'Compare plant and animal cells', 'Explain why a red blood cell has no nucleus'],
     patient: 'Ama’s doctor orders a blood test. To read it, we need to know what is inside a cell, and what is missing from a red blood cell.',
     activities: [
+      { slug: 'cell-city', kind: 'explainer', title: 'Inside the cell: Cell City', minutes: 2,
+        video: '/videos/courses/u1-inside-the-cell.mp4', poster: '/images/posters/courses/u1-inside-the-cell.jpg',
+        body: 'Nazareth takes you inside a red blood cell and through Cell City. Watch for what a red blood cell is missing, and why.' },
       { slug: 'parts', kind: 'lesson', title: 'Lesson 2: Cell City', minutes: 25,
         points: [
           'Cell membrane = the city wall and gates. It controls what enters and leaves.',
@@ -97,6 +102,9 @@ const JUNIOR_U1_SESSIONS = [
     objectives: ['Put cell, tissue, organ and system in order', 'Trace oxygen from marrow-made red cells to a muscle', 'Predict how stiff, sickle-shaped cells would cause Ama’s symptoms'],
     patient: 'Ama’s tiredness, yellow eyes and aching legs all trace back to one kind of cell.',
     activities: [
+      { slug: 'cells-to-systems', kind: 'explainer', title: 'From cells to systems', minutes: 2,
+        video: '/videos/courses/u1-cells-to-systems.mp4', poster: '/images/posters/courses/u1-cells-to-systems.jpg',
+        body: 'Follow a red blood cell from the bone marrow to Ama’s leg and back, and see where sickle cells cause trouble.' },
       { slug: 'systems', kind: 'lesson', title: 'Lesson 3: Cells build systems', minutes: 25,
         points: [
           'Cells of one kind form a tissue; tissues form organs; organs work together as systems.',

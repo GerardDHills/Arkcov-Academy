@@ -28,6 +28,9 @@ function Activity({ a, k, isDone, onToggle, open, setOpen }) {
       </button>
       {open && (
         <div className={s.actBody}>
+          {a.video && (
+            <video className={s.video} src={a.video} poster={a.poster} controls playsInline preload="metadata" />
+          )}
           {a.body && <p>{a.body}</p>}
           {a.points && <ul>{a.points.map((x) => <li key={x}>{x}</li>)}</ul>}
           {a.question && <p className={s.think}><b>Think: </b>{a.question}</p>}
