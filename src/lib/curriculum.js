@@ -1,4 +1,6 @@
 // Arkcov Academy courses: the Junior and Senior Cadet Programs.
+// Standard codes are kept here for school reports and the alignment PDF given
+// to partner schools; they are not shown to cadets.
 // Program -> Unit -> Session -> Activity. Every grade 6-8 and 9-12 science
 // standard (Pennsylvania STEELS) is taught through a patient. Units without
 // `sessions` are outlined but not yet written; they show as "in development".

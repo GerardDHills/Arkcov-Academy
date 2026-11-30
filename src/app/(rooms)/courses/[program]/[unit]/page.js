@@ -46,7 +46,6 @@ export default function UnitPage({ params }) {
             <div><small className={s.label}>Lab and build</small><span>{u.lab}</span></div>
             <div><small className={s.label}>Game</small><span>{u.game}</span></div>
             <div><small className={s.label}>Guest speaker</small><span>“{u.speaker.talk}”: {u.speaker.cover}</span></div>
-            <div><small className={s.label}>Standards</small><div className={s.chips}>{u.standards.map((c) => <span key={c} className={s.chip}>{c}</span>)}</div></div>
           </aside>
         </div>
 

@@ -104,10 +104,6 @@ export default function SessionPage({ params }) {
               <span style={{ fontSize: 14.5 }}>{roomName(se.room)}{se.mode === 'Saturday' ? ', live on Saturday' : ''}</span>
               <Link href={`/classroom/${se.room}`} className={`${r.btnGhost} ${r.small}`} style={{ justifySelf: 'start' }}><Icon name="door" size={15} /> Go to the room</Link>
             </section>
-            <section className={`${s.panel} ${s.box}`}>
-              <span className={s.label}>Standards</span>
-              <div className={s.chips}>{se.standards.map((c) => <span key={c} className={s.chip}>{c}</span>)}</div>
-            </section>
             {me?.isStaff && se.teacher && (
               <section className={`${s.panel} ${s.box} ${s.teacher}`}>
                 <span className={s.label}>Faculty note</span>
