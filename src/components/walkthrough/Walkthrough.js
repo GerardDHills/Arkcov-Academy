@@ -45,6 +45,7 @@ export default function Walkthrough() {
   const [muted, setMuted] = useState(false);
   const [speaking, setSpeaking] = useState(false);
   const [reduced, setReduced] = useState(false);
+  const [slide, setSlide] = useState(0);
 
   useEffect(() => {
     try { setMuted(localStorage.getItem(MUTE) === '1'); } catch {}
@@ -130,11 +131,21 @@ export default function Walkthrough() {
     return () => window.removeEventListener('keydown', k);
   });
 
+  // Arrival slideshow (team photos, sleeping quarters): advance every few seconds.
+  const slideCount = place ? (PLACES[place]?.photos?.length || 0) : 0;
+  useEffect(() => {
+    setSlide(0);
+    if (phase !== 'outside' || slideCount < 2 || reduced) return undefined;
+    const id = setInterval(() => setSlide((n) => n + 1), 4200);
+    return () => clearInterval(id);
+  }, [place, phase, slideCount, reduced]);
+
   const doors = place ? doorsFor(place) : [];
   const guided = stop >= 0;
   const routeDone = guided ? stop : ROUTE.length - 1;
   const enterHref = (href) => (user ? href : `/login?redirect=${encodeURIComponent(href)}`);
-  const photo = place && PLACES[place]?.photo;
+  const photos = place ? (PLACES[place]?.photos || (PLACES[place]?.photo ? [PLACES[place].photo] : [])) : [];
+  const photo = photos.length ? photos[slide % photos.length] : null;
   const title = phase === 'room' && room ? room.room
     : phase === 'intro' || phase === 'splash' ? 'Campus Walkthrough'
     : phase === 'outro' ? 'You’ve seen it all'

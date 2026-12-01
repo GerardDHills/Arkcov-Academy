@@ -7,6 +7,8 @@
 //
 // Narration is pre-recorded in each guide's ElevenLabs voice and stored as
 // static files in public/guide/voice/<guide>/<key>.mp3. Captions always show.
+// Recordings use ElevenLabs v4 with emotion tags (excited, in awe, warmly) and
+// "Arkcov" spoken as "Ark-cove" (IPA /ˈɑɹk.koʊv/).
 // After editing a line, re-record it (tools/guide-voice-lines.mjs lists them).
 
 import { BUILDINGS, ROOMS, HEALERS_ART } from '@/lib/rooms';
@@ -30,30 +32,38 @@ export const GUIDES = {
     bio: 'Graduating senior cadet, headed to her top BS-MD fast-track program on a full-ride scholarship.',
     portrait: '/guide/mercy.jpg',
     face: '/guide/mercy-face.jpg',
-    voiceId: 'Uc7anshoV8mdBhDnEZEX', // ElevenLabs "Cecily" (provisional; must be in the account's voices)
+    voiceId: 'lYPaUE7rffKKdtyld0Y2', // ElevenLabs "Warriors Thrive - Krystal" (same voice as Krystal)
   },
 };
 export const DEFAULT_GUIDE = 'nazareth';
 
-export const MAP = { src: '/campus/img/campus-map.jpg', w: 1448, h: 1086 };
+// The HD map is the original art upscaled 2.5x (text panels kept word-for-word).
+export const MAP = { src: '/campus/img/campus-map-hd.jpg', w: 1448, h: 1086 };
 
 // Where each building sits on the aerial map (percent of width / height).
-// `photo` is a concept rendering shown on arrival; buildings without one are
-// shown up close on the map itself.
+// `photo` is a concept rendering shown on arrival; `photos` is a slideshow
+// shown instead. Buildings without either are shown up close on the map.
 export const PLACES = {
   'welcome-gate': { x: 48, y: 76, photo: '/campus/img/junior-1.jpg' },
   'learning-hall': { x: 48, y: 42, photo: '/campus/img/learning-hall.jpg' },
   'middle-school': { x: 21, y: 42, photo: '/campus/img/junior-2.jpg' },
-  'sports-complex': { x: 20, y: 26 },
+  'sports-complex': { x: 20, y: 26, photos: [
+    '/campus/img/team-basketball.jpg', '/campus/img/team-girls-basketball.jpg', '/campus/img/team-football.jpg',
+    '/campus/img/team-track.jpg', '/campus/img/team-boxing.jpg',
+  ] },
   'conference-hall': { x: 52, y: 20, photo: '/campus/img/conference-hall.jpg' },
   bodyworld: { x: 70, y: 11, photo: '/campus/img/bodyworld-plaza.jpg' },
   'teaching-hospital': { x: 77, y: 23 },
   'high-school': { x: 79, y: 42 },
-  'residence-quad': { x: 50, y: 62 },
-  'junior-boys-house': { x: 13, y: 62 },
-  'junior-girls-house': { x: 32, y: 62 },
-  'senior-mens-house': { x: 68, y: 62, photo: '/campus/img/pods-men.jpg' },
-  'senior-womens-house': { x: 87, y: 62, photo: '/campus/img/pods-women.jpg' },
+  // Sleeping quarters: boys/men and girls/women live in separate houses.
+  'residence-quad': { x: 50, y: 62, photos: [
+    '/campus/img/quarters-junior-boys.jpg', '/campus/img/quarters-junior-girls.jpg',
+    '/campus/img/quarters-senior-men.jpg', '/campus/img/quarters-senior-women.jpg',
+  ] },
+  'junior-boys-house': { x: 13, y: 62, photo: '/campus/img/quarters-junior-boys.jpg' },
+  'junior-girls-house': { x: 32, y: 62, photo: '/campus/img/quarters-junior-girls.jpg' },
+  'senior-mens-house': { x: 68, y: 62, photo: '/campus/img/quarters-senior-men.jpg' },
+  'senior-womens-house': { x: 87, y: 62, photo: '/campus/img/quarters-senior-women.jpg' },
 };
 
 const HOUSES = ['junior-boys-house', 'junior-girls-house', 'senior-mens-house', 'senior-womens-house'];
@@ -85,7 +95,7 @@ export function doorsFor(slug) {
   if (slug === 'residence-quad') {
     return HOUSES.map((h) => ({
       slug: h, kind: 'Residence', room: placeName(h), house: true,
-      art: ROOMS.find((r) => r.building === h)?.art,
+      art: PLACES[h].photo || ROOMS.find((r) => r.building === h)?.art,
       text: h.startsWith('junior') ? 'Middle school residence, grades 6–8.' : 'High school residence, grades 9–12.',
     }));
   }

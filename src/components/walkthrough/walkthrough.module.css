@@ -43,7 +43,8 @@
 .photo { position: absolute; inset: 0; opacity: 0; transition: opacity 1.1s ease; pointer-events: none; background: var(--navy-deep); }
 .photoOn { opacity: 1; }
 .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
-.photoOn img { animation: drift 22s ease-out both; }
+.photoOn img { animation: drift 22s ease-out both, photoIn .9s ease both; }
+@keyframes photoIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes drift { from { transform: scale(1.12); } to { transform: scale(1.0); } }
 .vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 90% at 60% 40%, transparent 45%, #081027cc 100%), linear-gradient(180deg, #081027aa 0, transparent 14%); }
 
