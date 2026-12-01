@@ -67,6 +67,15 @@ export default function FacultyHall() {
 
       <div className={r.wrap} style={{ paddingBottom: 90 }}>
         {!live && <p className={r.eyebrow}>Opening the hall…</p>}
+        {live && isStaff && (
+          <div className={r.notice} style={{ marginBottom: 18, alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
+            <Icon name="book" size={18} />
+            <span style={{ flex: 1, minWidth: 220 }}>Teacher’s Guide: every unit and session with objectives, teaching points, labs, linked cases, unit checks and the diagram library.</span>
+            <a className={`${r.btn} ${r.small}`} href="/guides/arkcov-teachers-guide.pdf" download>Teacher’s Guide (PDF)</a>
+            <a className={`${r.btnGhost} ${r.small}`} href="/guides/arkcov-junior-lesson-plans.pdf" download>Junior student pages</a>
+            <a className={`${r.btnGhost} ${r.small}`} href="/guides/arkcov-senior-lesson-plans.pdf" download>Senior student pages</a>
+          </div>
+        )}
 
         {live && !isStaff && (
           <div className={r.glass} style={{ maxWidth: 620 }}>

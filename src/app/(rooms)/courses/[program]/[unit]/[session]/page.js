@@ -8,6 +8,8 @@ import Scene from '@/components/classroom/Scene';
 import useCourseProgress from '@/components/courses/useCourseProgress';
 import { programBySlug, unitBySlug, activityKey, ACTIVITY } from '@/lib/curriculum';
 import { ROOMS } from '@/lib/rooms';
+import { LESSON_FIGURES } from '@/lib/diagrams';
+import Figure from '@/components/diagrams/Figure';
 import r from '@/components/classroom/room.module.css';
 import s from '@/components/courses/courses.module.css';
 
@@ -33,6 +35,7 @@ function Activity({ a, k, isDone, onToggle, open, setOpen }) {
           )}
           {a.body && <p>{a.body}</p>}
           {a.points && <ul>{a.points.map((x) => <li key={x}>{x}</li>)}</ul>}
+          {(LESSON_FIGURES[k] || []).map((slug) => <Figure key={slug} slug={slug} />)}
           {a.question && <p className={s.think}><b>Think: </b>{a.question}</p>}
           {a.questions && <ol>{a.questions.map((x) => <li key={x}>{x}</li>)}</ol>}
           {a.tutor && (

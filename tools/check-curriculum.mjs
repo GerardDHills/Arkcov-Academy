@@ -3,6 +3,8 @@ import { readdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { PROGRAMS, ACTIVITY } from '../src/lib/curriculum.js';
 import { ROOMS } from '../src/lib/rooms.js';
+import { DIAGRAMS, LESSON_FIGURES } from '../src/lib/diagrams.js';
+import { existsSync } from 'node:fs';
 
 const cases = new Map();
 for (const f of readdirSync('src/lib/cases').filter((x) => x.endsWith('.js') && !['kit.js', 'index.js', 'portraits.js'].includes(x))) {
@@ -36,6 +38,16 @@ for (const p of PROGRAMS) for (const u of p.units) {
     if (/—/.test(JSON.stringify(s))) errs.push(`${where}: em dash`);
   }
 }
+const keys = new Set(PROGRAMS.flatMap((p) => p.units.flatMap((u) => (u.sessions || []).flatMap((se) => se.activities.map((a) => `${p.slug}/${u.slug}/${se.slug}/${a.slug}`)))));
+for (const d of DIAGRAMS) {
+  if (!existsSync(`public${d.src}`)) errs.push(`diagram ${d.slug}: missing file`);
+  for (const c of d.cases) if (!cases.has(c)) errs.push(`diagram ${d.slug}: unknown case ${c}`);
+}
+for (const [k, list] of Object.entries(LESSON_FIGURES)) {
+  if (!keys.has(k)) errs.push(`figure key ${k} matches no activity`);
+  for (const sl of list) if (!DIAGRAMS.some((d) => d.slug === sl)) errs.push(`figure ${sl} unknown`);
+}
+console.log(`${DIAGRAMS.length} diagrams, ${Object.keys(LESSON_FIGURES).length} lesson figures`);
 console.log(`${sessions} sessions, ${acts} activities, ${used.size} distinct cases linked, ${errs.length} problems`);
 for (const e of errs) console.log(' - ' + e);
 process.exit(errs.length ? 1 : 0);

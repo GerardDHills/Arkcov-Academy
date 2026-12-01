@@ -251,7 +251,7 @@ const JUNIOR_UNITS = [
     'Bacteria-selection simulation with beads; compare skeletons across species', 'Superbug Showdown',
     'The Race Against Superbugs', 'How bacteria evolve resistance; using antibiotics wisely; One Health', { caseCode: 'CASE-065', badge: 'Superbug Fighter', sessions: JA.JUNIOR_U5_SESSIONS }),
   U(6, 'outbreaks', 'Ecosystems & Outbreaks', ['3.1.6-8.I', '3.1.6-8.J', '3.1.6-8.K', '3.1.6-8.L', '3.1.6-8.U', '3.4.6-8.D', '3.4.6-8.F', '3.4.6-8.H', '3.5.6-8.FF'], 'childrens-clinic',
-    'A camper, 10, with a bull’s-eye rash after a hike: Lyme disease.',
+    'A camper, 10, with a growing red ring on her leg after a week at summer camp: Lyme disease.',
     'Tick-habitat field study or data set; model disease spread through a food web', 'Outbreak Detectives',
     'Disease Detectives', 'How outbreaks spread through ecosystems; ticks and mosquitoes; contact tracing', { caseCode: 'CASE-066', badge: 'Outbreak Detective', sessions: JA.JUNIOR_U6_SESSIONS }),
   U(7, 'heat-matter', 'Matter, Heat & the Body', ['3.2.6-8.A', '3.2.6-8.B', '3.2.6-8.C', '3.2.6-8.F', '3.2.6-8.M', '3.2.6-8.N', '3.5.6-8.B', '3.5.6-8.D', '3.5.6-8.E', '3.5.6-8.O'], 'emergency-department',

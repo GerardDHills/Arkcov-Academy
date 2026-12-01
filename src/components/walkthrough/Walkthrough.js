@@ -275,6 +275,7 @@ export default function Walkthrough() {
           <div className={s.splashBody}>
             <p className={s.eyebrow}>{guide.role}</p>
             <h1 id="walk-hi" className={s.h1}>Walk the campus with {guide.name}</h1>
+            {guide.bio && <p>{guide.bio}</p>}
             <p>A guided walk across Arkcov Academy at BodyWorld. Visit every building and step into its classrooms. Turn your sound on.</p>
             <div className={s.row}>
               <button type="button" className={s.primary} onClick={begin}><Icon name="play" size={18} /> Begin the walk</button>
