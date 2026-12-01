@@ -99,6 +99,18 @@
 .splashImg { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 14px; border: 2px solid var(--gold); }
 .splashBody p { color: #e2d8c4; font-size: 16.5px; line-height: 1.55; margin: 0 0 18px; }
 
+/* Guide picker on the splash */
+.pick { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.pickBtn {
+  display: flex; align-items: center; gap: 9px; padding: 6px 12px 6px 6px; border-radius: 999px; cursor: pointer;
+  background: #ffffff0d; border: 1px solid #c9973f55; color: #e2d8c4; font: inherit; text-align: left;
+}
+.pickBtn img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+.pickBtn span { display: grid; line-height: 1.15; }
+.pickBtn b { font-size: 14.5px; color: var(--cream); }
+.pickBtn small { font-size: 12px; opacity: .8; }
+.pickOn { background: #c9973f2e; border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset; }
+
 /* ---- Guide card ---- */
 .guide {
   position: absolute; z-index: 4; left: max(3vw, 14px); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); width: min(400px, calc(100vw - 28px));

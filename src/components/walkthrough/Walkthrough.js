@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useAuth } from '@/components/AuthProvider';
 import Icon from '@/components/Icon';
 import {
@@ -29,7 +29,9 @@ function keyFor(phase, place, room) {
 export default function Walkthrough() {
   const { user } = useAuth();
   const params = useSearchParams();
+  const router = useRouter();
   const guide = GUIDES[params.get('guide')] || GUIDES[DEFAULT_GUIDE];
+  const pickGuide = (id) => router.replace(`/walkthrough?guide=${id}`, { scroll: false });
 
   const stage = useRef(null);
   const audio = useRef(null);
@@ -273,6 +275,16 @@ export default function Walkthrough() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={guide.portrait} alt={`${guide.name}, ${guide.role}`} className={s.splashImg} />
           <div className={s.splashBody}>
+            <div className={s.pick} role="radiogroup" aria-label="Choose your guide">
+              {Object.values(GUIDES).map((g) => (
+                <button key={g.id} type="button" role="radio" aria-checked={g.id === guide.id}
+                  className={`${s.pickBtn} ${g.id === guide.id ? s.pickOn : ''}`} onClick={() => pickGuide(g.id)}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={g.face} alt="" />
+                  <span><b>{g.name}</b><small>{g.role}</small></span>
+                </button>
+              ))}
+            </div>
             <p className={s.eyebrow}>{guide.role}</p>
             <h1 id="walk-hi" className={s.h1}>Walk the campus with {guide.name}</h1>
             {guide.bio && <p>{guide.bio}</p>}
