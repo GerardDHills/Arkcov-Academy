@@ -5,6 +5,8 @@ import Link from 'next/link';
 import Icon from '@/components/Icon';
 import OxygenTransit from './OxygenTransit';
 import { ModelStage, DifferentialStage, SequenceStage } from './CaseReasoning';
+import { diagramsForCase } from '@/lib/diagrams';
+import Figure from '@/components/diagrams/Figure';
 import r from './room.module.css';
 import s from './case.module.css';
 
@@ -222,6 +224,7 @@ export default function CaseView({ step, track = 'junior', sessionId = null, onS
               <div><b>What’s next</b><p>{d.debrief?.uncertainty}</p></div>
               <div><b>The human lesson</b><p>{d.debrief?.human}</p></div>
             </div>
+            {diagramsForCase(d.code).map((x) => <Figure key={x.slug} slug={x.slug} />)}
             <p className={s.closing}>{d.debrief?.closing}</p>
             {saved ? (
               <div className={s.saved} role="status">

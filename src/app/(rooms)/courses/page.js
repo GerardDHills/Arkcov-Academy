@@ -56,6 +56,14 @@ export default function CoursesHome() {
           </div>
         )}
 
+        <div className={r.notice} style={{ marginBottom: 18, alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
+          <Icon name="journal" size={18} />
+          <span style={{ flex: 1, minWidth: 220 }}>Printable ROUNDS Journal pages: one page per session to use with your bullet journal.</span>
+          <a className={`${r.btnGhost} ${r.small}`} href="/guides/arkcov-junior-lesson-plans.pdf" download>Junior pages (PDF)</a>
+          <a className={`${r.btnGhost} ${r.small}`} href="/guides/arkcov-senior-lesson-plans.pdf" download>Senior pages (PDF)</a>
+          {me?.isStaff && <a className={`${r.btn} ${r.small}`} href="/guides/arkcov-teachers-guide.pdf" download>Teacher’s Guide (PDF)</a>}
+        </div>
+
         <div className={s.programs}>
           {programs.map((p) => {
             const total = programTotal(p);
