@@ -19,11 +19,14 @@ export const GUIDES = {
     face: '/guide/nazareth-face.jpg?v=2',
     voiceId: 'GVfcKWMXswNsJKRVadGO', // ElevenLabs "Kam"
   },
-  // Mercy always appears in the Arkcov Academy uniform (navy crest sweater, white collar).
+  // Mercy is a graduating senior cadet, headed to her top BS-MD fast-track
+  // program on a full-ride scholarship. She always appears in the Arkcov Academy
+  // uniform (navy crest sweater, white collar).
   mercy: {
     id: 'mercy',
     name: 'Mercy',
-    role: 'Academy Guide',
+    role: 'Senior Cadet · Class of 2027',
+    bio: 'Graduating senior cadet, headed to her top BS-MD fast-track program on a full-ride scholarship.',
     portrait: '/guide/mercy.jpg',
     face: '/guide/mercy-face.jpg',
     voiceId: 'Uc7anshoV8mdBhDnEZEX', // ElevenLabs "Cecily" (provisional; must be in the account's voices)
@@ -167,8 +170,8 @@ const NAZARETH = {
 
 // Mercy's own lines; every other line falls back to Nazareth's script.
 const MERCY = {
-  intro: 'Welcome to Arkcov Academy at BodyWorld. I’m Mercy, and I’ll be your guide today. Walk with me and I’ll show you every building on campus, and the classrooms inside them. We’ll start at the Welcome Gate.',
-  outro: 'That’s the whole campus, and now it’s yours to explore. Tap any building on the map to walk back in, or head to your Academy Home. We’re so glad you’re here, cadet.',
+  intro: 'Welcome to Arkcov Academy at BodyWorld. I’m Mercy, a senior cadet. I graduate this spring, and I’m heading to my dream BS-MD program on a full scholarship, so trust me, this campus works. Walk with me and I’ll show you every building, and the classrooms inside them. We’ll start at the Welcome Gate.',
+  outro: 'That’s the whole campus, and now it’s yours to explore. Tap any building on the map to walk back in, or head to your Academy Home. A few years ago I was exactly where you are. We’re so glad you’re here, cadet.',
   'room.simulation-center': 'The Simulation Center. You talk out loud with a simulated patient and their family, figure out what’s going on, and get scored at the end. Cadets love this room.',
 };
 
