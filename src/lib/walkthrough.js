@@ -5,8 +5,9 @@
 // her portrait, face and ElevenLabs voice, and give her a script in SCRIPTS
 // with the same keys as Nazareth's. Any line she lacks falls back to his text.
 //
-// Narration audio is generated once per line by /api/guide/voice/[guide]/[key]
-// in the guide's own voice and cached in Vercel Blob. Captions always show.
+// Narration is pre-recorded in each guide's ElevenLabs voice and stored as
+// static files in public/guide/voice/<guide>/<key>.mp3. Captions always show.
+// After editing a line, re-record it (tools/guide-voice-lines.mjs lists them).
 
 import { BUILDINGS, ROOMS, HEALERS_ART } from '@/lib/rooms';
 
@@ -189,4 +190,4 @@ export function lineFor(guideId, key) {
   return SCRIPTS[guideId]?.[key] ?? SCRIPTS[DEFAULT_GUIDE][key] ?? '';
 }
 
-export const voiceUrl = (guideId, key) => `/api/guide/voice/${guideId}/${encodeURIComponent(key)}`;
+export const voiceUrl = (guideId, key) => `/guide/voice/${guideId}/${key}.mp3`;
