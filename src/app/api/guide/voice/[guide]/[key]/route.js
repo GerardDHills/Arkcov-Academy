@@ -38,7 +38,14 @@ export async function GET(_req, { params }) {
     headers: { 'xi-api-key': process.env.ELEVENLABS_API_KEY, 'Content-Type': 'application/json', Accept: 'audio/mpeg' },
     body: JSON.stringify({ text, model_id: MODEL, voice_settings: { stability: 0.5, similarity_boost: 0.8, style: 0.15 } }),
   });
-  if (!r.ok) return NextResponse.json({ error: `Voice service ${r.status}` }, { status: 502 });
+  if (!r.ok) {
+    // Pass through ElevenLabs' short reason code (for example invalid_api_key,
+    // missing_permissions or quota_exceeded) so a silent walk is easy to diagnose.
+    let reason = '';
+    try { const j = await r.json(); reason = j?.detail?.status || ''; } catch {}
+    console.error('Guide voice failed', r.status, reason);
+    return NextResponse.json({ error: `Voice service ${r.status}`, reason }, { status: 502 });
+  }
 
   const audio = Buffer.from(await r.arrayBuffer());
   const blob = await put(pathname, audio, { access: 'public', contentType: 'audio/mpeg', addRandomSuffix: false, allowOverwrite: true });
