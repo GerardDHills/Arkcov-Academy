@@ -26,7 +26,7 @@ export const GUIDES = {
   mercy: {
     id: 'mercy',
     name: 'Mercy',
-    role: 'Senior Cadet · Class of 2027',
+    role: 'Upperclassman Scholar',
     bio: 'Graduating senior cadet, headed to her top BS-MD fast-track program on a full-ride scholarship.',
     portrait: '/guide/mercy.jpg',
     face: '/guide/mercy-face.jpg',
