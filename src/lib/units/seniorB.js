@@ -1,0 +1,608 @@
+import { video, lesson, board, atlas, reflect, build, lab, check, exit, homework, caseFile, speaker, game, sim, conference, s } from './kit';
+
+// Senior Units 7 to 12.
+
+const CLASS = 'senior-classrooms';
+const LAB = 'research-lab';
+
+// ---------------------------------------------------------------------------
+// Senior Unit 7: Chemistry of Life & Medicines, through Valeria (acetaminophen).
+// ---------------------------------------------------------------------------
+export const SENIOR_U7_SESSIONS = [
+  s(1, 'emergency-department', 'Meet Valeria: two medicines, one ingredient', ['3.2.9-12.A'],
+    ['Frame the questions Valeria’s case raises', 'Describe how the liver processes a drug', 'Explain dose-response'],
+    'Valeria took cold medicine and pain pills for days. Both had acetaminophen.',
+    [
+      video('meet', 'Two medicines, one ingredient', 'Valeria feels sick days after a cold. Her mom brings both medicine bottles. Watch and write your questions.'),
+      reflect('need', 'What do we need to know?', 10, 'Write three questions about what happened inside Valeria’s liver.'),
+      lesson('liver', 'Lesson 1: How the liver handles a drug', 20, [
+        'Most acetaminophen is safely conjugated in the liver and excreted. A small part is turned into a toxic intermediate (NAPQI).',
+        'Glutathione normally neutralizes NAPQI. Too much acetaminophen uses up glutathione, and NAPQI damages liver cells.',
+        'Toxicity follows a dose-response curve: risk rises with total dose, especially across several days.',
+        'N-acetylcysteine (NAC) restores glutathione and works best when started early.',
+        'Combination products hide duplicate ingredients, so reading labels prevents overdoses.',
+      ], 'Why might early symptoms be mild even when the liver is in danger?'),
+      board('dose', 'Dose per kilogram', 8, 'At the blackboard: calculate mg/kg for a 50 kg teen who took 650 mg every 4 hours plus 500 mg every 6 hours for 3 days. Compare with a commonly used maximum daily dose.'),
+      exit(['What does glutathione do?', 'Why is NAC given?']),
+    ]),
+  s(2, CLASS, 'Enzymes and reaction rates', ['3.2.9-12.B', '3.2.9-12.C'],
+    ['Explain enzyme structure, active sites and rates', 'Describe factors that change reaction rate', 'Relate enzyme saturation to toxicity'],
+    'The enzymes in Valeria’s liver have limits.',
+    [
+      lesson('enzymes', 'Lesson 2: Enzymes, rates and limits', 25, [
+        'Enzymes speed reactions by lowering activation energy. Substrates bind at the active site.',
+        'Rate increases with substrate concentration until enzymes are saturated, then levels off.',
+        'Temperature and pH change enzyme shape and rate; too much heat denatures them.',
+        'When the safe pathway saturates, more drug flows through the toxic pathway.',
+        'Some drugs inhibit or induce enzymes, causing interactions.',
+      ], 'Sketch rate versus substrate concentration and mark where Valeria’s liver was operating.'),
+      caseFile('salicylate', 'Case file: Ringing Ears and Fast Breathing', 15, 'CASE-320', 'Delphina took too much aspirin. Solve the case and explain how a weak acid disturbs blood chemistry.'),
+      homework('hw-a', 'Homework Set A', 25, ['Draw an energy diagram with and without an enzyme.', 'Explain enzyme saturation.', 'Describe two ways temperature affects enzymes.']),
+    ]),
+  s(3, CLASS, 'Acids, bases, electrolytes and antidotes', ['3.2.9-12.E', '3.2.9-12.F', '3.2.9-12.G'],
+    ['Apply acid-base chemistry to poisonings', 'Explain how antidotes work at the molecular level'],
+    'Poisonings are chemistry problems with chemistry solutions.',
+    [
+      lesson('antidotes', 'Lesson 3: Molecules that rescue', 25, [
+        'Antidotes work by replacing a used-up molecule (NAC), competing for a receptor (naloxone), blocking an enzyme (fomepizole) or binding the poison (chelators).',
+        'Toxic alcohols become dangerous only after the liver enzyme alcohol dehydrogenase converts them to acids. Blocking that enzyme prevents harm.',
+        'Sodium bicarbonate can protect the heart in some poisonings and pull weak acids like salicylate out of tissues.',
+        'Sodium and water balance keep brain cells the right size. Changing sodium too fast can injure the brain.',
+        'Buffers resist pH change by soaking up or releasing hydrogen ions.',
+      ], 'Explain why blocking an enzyme can be lifesaving in toxic alcohol poisoning.'),
+      atlas('atlas-liver', 'Atlas: Digestive system and liver', 15, '/atlas', 'The Digestive System wing of the Atlas is being built. Use the liver pathway diagram in your ROUNDS Journal.'),
+      caseFile('alcohol', 'Case file: The Sweet-Tasting Drink From the Garage', 20, 'CASE-324', 'Rhett drank something from the garage. Solve the case and identify the enzyme to block.', 'lesson'),
+      build('table', 'Antidote table', 40, 'Build a table of five poisonings from the Case Library (acetaminophen, salicylate, toxic alcohol, opioid, tricyclic): mechanism of harm, antidote and how it works chemically.'),
+      exit(['Name four ways antidotes work.', 'Why does fomepizole help in toxic alcohol poisoning?']),
+    ]),
+  s(4, LAB, 'Lab: enzyme rates and buffers', ['3.2.9-12.B', '3.2.9-12.N'],
+    ['Measure enzyme rate at different temperatures', 'Titrate a buffer'],
+    'You will measure enzyme limits and buffer capacity.',
+    [
+      lab('lab', 'Catalase rates and buffer titration', 45, 'Part 1: liver or potato catalase with hydrogen peroxide at four temperatures; measure foam height or oxygen bubbles. Part 2: titrate water and a bicarbonate buffer with dilute acid, recording pH after each addition.'),
+      reflect('cer', 'Claim, evidence, reasoning', 10, 'Claim: Enzymes have an optimal temperature, and buffers resist pH change. Use both graphs as evidence.'),
+    ],
+    'Goggles and gloves required. Teacher handles all acid dilutions.'),
+  s(5, LAB, 'Build: a safe-medicine label', ['3.5.9-12.FF', '3.5.9-12.JJ'],
+    ['Design a clearer medicine label', 'Explain quality and safety in drug manufacturing'],
+    'Valeria’s family didn’t know both medicines had the same ingredient.',
+    [
+      build('label', 'Redesign the label', 30, 'Redesign a cold medicine label so a family would spot acetaminophen instantly. Add one quality-control step that ensures each pill has the dose on the label.'),
+      homework('hw-b', 'Homework Set B', 25, ['Solve the Case Library case “Two Medicines, One Ingredient” at Clinician level.', 'Solve “A Wide QRS After Grandma’s Pills” and explain the role of bicarbonate.', 'Write a CER paragraph: “Every drug is a chemical with a dose-response curve.”']),
+    ]),
+  s(6, 'main-auditorium', 'Speaker and Med Chem', ['3.2.9-12.A', '3.5.9-12.QQ'],
+    ['Hear how a drug is developed and made safely', 'Practice mechanism reasoning under game pressure'],
+    'A pharmacist or toxicologist explains how a drug is born.',
+    [
+      speaker('How a Drug Is Born', 'A pharmacist, toxicologist or pharmaceutical scientist covers the chemistry of drugs and enzymes, electrolytes, and quality and safety in manufacturing. Then 5 minutes on “How did you get here?” and 15 minutes of Q&A.'),
+      game('Med Chem', 'Teams match poisons to mechanisms and antidotes under time pressure. Bonus rounds ask teams to predict interactions.'),
+    ]),
+  s(7, 'simulation-center', 'Simulation: Two Medicines, One Ingredient', ['3.2.9-12.A', '3.2.9-12.B'],
+    ['Assess acetaminophen toxicity', 'Decide on NAC'],
+    'Your turn to be the healer.',
+    [
+      sim('case', 'Solve “Two Medicines, One Ingredient”', 45, 'CASE-075', 'Take a medication history, read the acetaminophen level and liver tests, decide on NAC and plan follow-up.'),
+      reflect('debrief', 'Debrief', 10, 'Explain the chemistry of NAC in two sentences.'),
+    ]),
+  s(8, 'study-tables', 'Case conference prep', ['3.5.9-12.JJ'],
+    ['Build a 6-slide case presentation'],
+    'Your team presents Valeria on Saturday.',
+    [
+      conference('slides', 'Build your six slides', 55, '1. Valeria’s story. 2. Labs. 3. Liver metabolism and NAPQI. 4. Compare with Delphina (salicylate) or Rhett (toxic alcohol). 5. Antidote chemistry. 6. Label redesign and prevention.'),
+    ]),
+  s(9, 'cadet-showcase', 'Case conference and Pharmacology Scholar badge', ['3.2.9-12.A', '3.2.9-12.B', '3.2.9-12.C', '3.2.9-12.E', '3.2.9-12.F', '3.2.9-12.G', '3.2.9-12.N', '3.5.9-12.FF', '3.5.9-12.JJ', '3.5.9-12.QQ'],
+    ['Present Valeria’s case', 'Pass the unit check and earn the Pharmacology Scholar badge'],
+    'Valeria’s liver recovers after NAC.',
+    [
+      conference('present', 'Present to the faculty', 60, 'Each team presents for 8 minutes. Faculty ask one chemistry question.'),
+      caseFile('stretch', 'Stretch case: Seeing Bugs on the Wall', 20, 'CASE-331', 'Odessa took too much diphenhydramine. Which receptor is blocked, and why is her skin dry?', 'lesson'),
+      check('check', 'Unit check', 20, [
+        'Explain how acetaminophen becomes toxic.',
+        'Describe enzyme saturation.',
+        'Name four antidote mechanisms with examples.',
+        'Explain how a buffer works.',
+        'What did your catalase data show?',
+        'Why do combination medicines increase overdose risk?',
+      ]),
+    ]),
+];
+
+// ---------------------------------------------------------------------------
+// Senior Unit 8: Forces, Momentum & Trauma, through Darnell (car crash).
+// ---------------------------------------------------------------------------
+export const SENIOR_U8_SESSIONS = [
+  s(1, 'emergency-department', 'Meet Darnell: the bleeding you can’t see', ['3.2.9-12.I'],
+    ['Frame the questions Darnell’s case raises', 'Apply momentum and impulse to a crash'],
+    'Darnell’s car was hit at an intersection. He walked away, but his belly hurts and his heart is racing.',
+    [
+      video('meet', 'The airbag did its job', 'Darnell seems okay but keeps holding his belly. Watch and write your questions.'),
+      reflect('need', 'What do we need to know?', 10, 'Write three questions about forces in the crash and what they did inside Darnell.'),
+      lesson('momentum', 'Lesson 1: Momentum and impulse', 20, [
+        'Momentum is mass times velocity. In a collision, momentum is conserved.',
+        'Impulse (force times time) equals the change in momentum. Longer stopping time means smaller force.',
+        'Seat belts and airbags increase stopping time and spread force over stronger body areas.',
+        'Organs keep moving when the body stops. Solid organs like the spleen and liver can tear and bleed internally.',
+        'A fast heart rate is an early sign the body is compensating for blood loss.',
+      ], 'Why can a patient look fine at first and then get worse?'),
+      board('impulse', 'Impulse math', 8, 'At the blackboard: a 70 kg person stops from 15 m/s in 0.05 s without an airbag versus 0.15 s with one. Calculate the average force in each case.'),
+      exit(['Define impulse.', 'Why does a seat belt reduce injury?']),
+    ]),
+  s(2, CLASS, 'Shock and the trauma bay', ['3.2.9-12.J'],
+    ['Describe hemorrhagic shock and compensation', 'Outline the primary survey'],
+    'Darnell’s body is compensating. The team must find the bleeding before it fails.',
+    [
+      lesson('shock', 'Lesson 2: Shock and the primary survey', 25, [
+        'The primary survey goes ABCDE: airway, breathing, circulation, disability (brain function), exposure.',
+        'Blood loss lowers venous return; the heart speeds up and vessels tighten to keep blood pressure up.',
+        'Young people keep their blood pressure normal until late, so a fast heart rate matters.',
+        'A FAST ultrasound looks for blood around the heart, liver, spleen and bladder.',
+        'Treatment: stop the bleeding, replace blood with blood products, and avoid cold and acid.',
+      ], 'Why is a normal blood pressure reassuring in older adults but not always in teens?'),
+      caseFile('spine', 'Case file: Shallow Water', 15, 'CASE-007', 'Tyler dove into a lake. His heart is slow and his skin is warm. Solve the case and explain why this shock looks different.'),
+      homework('hw-a', 'Homework Set A', 25, ['List the primary survey steps.', 'Explain how the body compensates for blood loss.', 'Compare hemorrhagic and spinal (neurogenic) shock.']),
+    ]),
+  s(3, CLASS, 'Injury patterns and protection', ['3.2.9-12.K', '3.5.9-12.W'],
+    ['Predict injury patterns from forces', 'Recognize when an injury doesn’t match the story'],
+    'Trauma teams read injuries like physics problems.',
+    [
+      lesson('patterns', 'Lesson 3: Reading injuries', 25, [
+        'Seat belt marks across the belly suggest bowel and spine injuries.',
+        'Falls onto an outstretched hand break wrists; twisting pivots tear knee ligaments.',
+        'Burns from spills splash; immersion burns have sharp lines.',
+        'Injuries that don’t fit the story, or in babies who can’t yet move on their own, require child protection evaluation.',
+        'Helmets, airbags and crumple zones lengthen stopping time and spread forces.',
+      ], 'Why must injuries in a 4-month-old be evaluated carefully even if minor?'),
+      atlas('atlas-bone', 'Atlas: Bones and joints', 15, '/atlas', 'The Bones, Joints & Muscles wing of the Atlas is being built. Use the skeleton diagram in your ROUNDS Journal.'),
+      caseFile('bruise', 'Case file: A Small Bruise', 20, 'CASE-050', 'Liam is 4 months old with a small bruise. Solve the case and explain why it matters.', 'lesson'),
+      build('reconstruct', 'Reconstruct a crash', 40, 'Given skid lengths, vehicle masses and a final position, calculate pre-crash speeds using conservation of momentum.'),
+      exit(['Name one injury pattern and the force behind it.', 'Why is a bruise in a nonmobile infant concerning?']),
+    ],
+    'Child protection content: keep discussion at the level of patterns and protection.'),
+  s(4, LAB, 'Lab: collision force reducer', ['3.2.9-12.I', '3.5.9-12.AA'],
+    ['Design and test a device that reduces collision force'],
+    'Engineers design airbags with tests like this one.',
+    [
+      lab('lab', 'Cart collision lab', 45, 'Using carts and a force sensor (or a phone accelerometer), measure peak force in a collision with no bumper, then with bumpers you design. Calculate impulse from the force-time graph.'),
+      reflect('cer', 'Claim, evidence, reasoning', 10, 'Claim: Increasing collision time decreases peak force. Use your force-time graphs.'),
+    ]),
+  s(5, LAB, 'Build: a teen driver safety campaign', ['3.5.9-12.W'],
+    ['Communicate physics-based safety messages'],
+    'Darnell’s school wants a campaign for new drivers.',
+    [
+      build('campaign', 'Driver safety campaign', 30, 'Design a 30-second video script or poster about seat belts, speed or distracted driving using one physics fact and one real statistic you look up from a government source.'),
+      homework('hw-b', 'Homework Set B', 25, ['Solve the Case Library case “The Airbag Did Its Job” at Clinician level.', 'Solve “The Pot Handle” and explain how the team checks if a burn matches the story.', 'Write a CER paragraph: “Safety devices work by changing impulse.”']),
+    ]),
+  s(6, 'main-auditorium', 'Speaker and Crash Reconstruction', ['3.2.9-12.I', '3.2.9-12.J'],
+    ['Hear how trauma teams and engineers work', 'Reconstruct crashes under game pressure'],
+    'A trauma surgeon explains momentum and the crash.',
+    [
+      speaker('Momentum and the Crash', 'A trauma surgeon, emergency physician or crash engineer covers collisions and injury patterns, airbags and design, and the trauma bay. Then 5 minutes on “How did you get here?” and 15 minutes of Q&A.'),
+      game('Crash Reconstruction', 'Teams use clue cards (skid marks, damage, injuries) to reconstruct crashes and predict injuries.'),
+    ]),
+  s(7, 'simulation-center', 'Simulation: The Airbag Did Its Job', ['3.2.9-12.I', '3.2.9-12.J'],
+    ['Run a primary survey', 'Find and treat internal bleeding'],
+    'Your turn to be the healer.',
+    [
+      sim('case', 'Solve “The Airbag Did Its Job”', 45, 'CASE-077', 'Run the primary survey, read the FAST exam and labs, and decide on blood products and surgery or observation.'),
+      reflect('debrief', 'Debrief', 10, 'Connect one finding to a physics principle.'),
+    ]),
+  s(8, 'study-tables', 'Case conference prep', ['3.5.9-12.AA'],
+    ['Build a 6-slide case presentation'],
+    'Your team presents Darnell on Saturday.',
+    [
+      conference('slides', 'Build your six slides', 55, '1. Darnell’s story. 2. Primary survey and FAST. 3. Momentum and impulse in the crash. 4. Compare with Tyler (spinal shock). 5. Treatment. 6. Prevention campaign.'),
+    ]),
+  s(9, 'cadet-showcase', 'Case conference and Trauma Physicist badge', ['3.2.9-12.I', '3.2.9-12.J', '3.2.9-12.K', '3.5.9-12.W', '3.5.9-12.AA'],
+    ['Present Darnell’s case', 'Pass the unit check and earn the Trauma Physicist badge'],
+    'Darnell’s spleen heals without surgery.',
+    [
+      conference('present', 'Present to the faculty', 60, 'Each team presents for 8 minutes. Faculty ask one physics question.'),
+      caseFile('stretch', 'Stretch case: The Pop on the Pivot', 20, 'CASE-257', 'Siobhan tore her ACL. Explain the forces involved.', 'lesson'),
+      check('check', 'Unit check', 20, [
+        'Calculate impulse for a given collision.',
+        'Explain why airbags reduce force.',
+        'List the primary survey.',
+        'Why is a fast heart rate an early shock sign?',
+        'What did your cart lab show?',
+        'Name an injury pattern that should raise concern for abuse.',
+      ]),
+    ]),
+];
+
+// ---------------------------------------------------------------------------
+// Senior Unit 9: Energy, Fields & the Electric Body, through Jordan (cardiac arrest).
+// ---------------------------------------------------------------------------
+export const SENIOR_U9_SESSIONS = [
+  s(1, 'heart-center', 'Meet Jordan: down on the court', ['3.2.9-12.L'],
+    ['Frame the questions Jordan’s case raises', 'Describe the heart’s conduction system', 'Explain how an AED restarts a rhythm'],
+    'Jordan collapses during a basketball game. A teammate starts CPR and the coach grabs the AED.',
+    [
+      video('meet', 'Down on the court', 'Watch the first two minutes after Jordan collapses. Write your questions.'),
+      reflect('need', 'What do we need to know?', 10, 'Write three questions about the heart’s electricity and why it failed.'),
+      lesson('conduction', 'Lesson 1: The heart’s wiring', 20, [
+        'The SA node fires first. The signal spreads across the atria, pauses at the AV node, then races down the bundle branches to the ventricles.',
+        'Cells fire by moving ions: sodium rushes in, calcium sustains contraction, potassium resets.',
+        'The ECG records these voltage changes on the skin: P wave (atria), QRS (ventricles), T wave (reset).',
+        'In ventricular fibrillation, the ventricles quiver chaotically and pump no blood.',
+        'An AED shocks the heart all at once so the SA node can take over again. CPR keeps blood moving to the brain until then.',
+      ], 'Why does every minute without CPR or an AED lower survival?'),
+      board('ohm', 'Ohm’s law and the shock', 8, 'At the blackboard: V = IR. If chest resistance is 75 ohms and a defibrillator delivers 1,500 volts, what current flows? Why do AEDs adjust to resistance?'),
+      exit(['Name the parts of the conduction system in order.', 'What does an AED do?']),
+    ]),
+  s(2, CLASS, 'Circuits and the ECG', ['3.2.9-12.M'],
+    ['Apply circuit concepts to the heart', 'Read a basic ECG'],
+    'Jordan’s ECG holds the clue to a hidden heart muscle problem.',
+    [
+      lesson('ecg', 'Lesson 2: Reading the ECG', 25, [
+        'Voltage is electrical potential difference; current is charge flow; resistance opposes flow.',
+        'Heart cells keep a resting voltage across their membranes using ion pumps.',
+        'ECG intervals show timing: a long QT means slow resetting and arrhythmia risk; a delta wave means an extra pathway.',
+        'Thick heart muscle (hypertrophic cardiomyopathy) can cause arrhythmias in athletes.',
+        'Potassium changes show on the ECG: high potassium makes tall, peaked T waves.',
+      ], 'Why does potassium level affect the heart’s rhythm?'),
+      caseFile('svt', 'Case file: A Heart Racing at 240', 15, 'CASE-103', 'Aisha’s heart races. Solve the case and identify the circuit.'),
+      homework('hw-a', 'Homework Set A', 25, ['Label a normal ECG.', 'Explain voltage, current and resistance with a heart analogy.', 'Describe how a reentry circuit causes a fast rhythm.']),
+    ]),
+  s(3, CLASS, 'Nerves, muscles and fields', ['3.2.9-12.O', '3.2.9-12.P'],
+    ['Compare nerve and muscle electrical signals', 'Explain electromagnetic induction and its medical uses'],
+    'The same physics drives nerves, muscles, MRI and implanted devices.',
+    [
+      lesson('fields', 'Lesson 3: Signals and fields', 25, [
+        'Nerve impulses are waves of depolarization along axons; myelin speeds them.',
+        'At the neuromuscular junction, acetylcholine triggers muscle contraction. Antibodies blocking it cause weakness that worsens with use (myasthenia gravis).',
+        'Changing magnetic fields induce currents (electromagnetic induction). MRI and wireless charging of implants use this.',
+        'Pacemakers sense the heart’s signal and deliver tiny pulses when it is too slow.',
+        'Energy is conserved: electrical energy in a shock becomes heat and chemical changes in tissue.',
+      ], 'Why does myasthenia gravis get worse as the day goes on?'),
+      atlas('atlas-heart', 'Atlas: Heart and circulation', 15, '/atlas', 'The Heart & Circulation wing of the Atlas is being built. Use the conduction diagram in your ROUNDS Journal.'),
+      caseFile('mg', 'Case file: Droopy by Dinnertime', 20, 'CASE-136', 'Priyanka’s eyelids droop each evening. Solve the case and locate the failing synapse.', 'lesson'),
+      build('circuit', 'Build a circuit model', 40, 'Build a simple circuit with a battery, resistor and LED, then add a switch as a “node.” Map it to the SA node, AV node and ventricles.'),
+      exit(['What is electromagnetic induction?', 'What does a pacemaker do?']),
+    ]),
+  s(4, LAB, 'Lab: circuits, ECG model and induction', ['3.2.9-12.Q', '3.2.9-12.R', '3.2.9-12.S'],
+    ['Measure voltage and current in a circuit', 'Demonstrate electromagnetic induction', 'Explore heat transfer'],
+    'You will build the physics behind Jordan’s rescue.',
+    [
+      lab('lab', 'Circuits and induction lab', 45, 'Part 1: measure voltage and current across resistors in series and parallel. Part 2: move a magnet through a coil connected to a galvanometer. Part 3 (optional): record a classmate’s heart rhythm with a hobby ECG sensor if available.'),
+      reflect('cer', 'Claim, evidence, reasoning', 10, 'Claim: A changing magnetic field produces current. Use your galvanometer readings.'),
+    ]),
+  s(5, LAB, 'Build: an AED access plan', ['3.5.9-12.A', '3.5.9-12.O'],
+    ['Map AEDs and design an emergency action plan'],
+    'Jordan survived because an AED was close.',
+    [
+      build('aed', 'AED map and plan', 30, 'Map AEDs in your school or a sample building. Design an emergency action plan: who calls, who starts CPR, who gets the AED, and how fast.'),
+      homework('hw-b', 'Homework Set B', 25, ['Solve the Case Library case “Down on the Court” at Clinician level.', 'Solve “Fainting in the Pool” and identify the ECG measurement that matters.', 'Write a CER paragraph: “The heart is an electrical organ.”']),
+    ]),
+  s(6, 'main-auditorium', 'Speaker and Code Blue', ['3.2.9-12.L', '3.5.9-12.KK'],
+    ['Hear how cardiologists protect athletes', 'Practice the cardiac arrest response under game pressure'],
+    'A pediatric cardiologist or electrophysiologist explains the heart’s electrical system.',
+    [
+      speaker('The Heart’s Electrical System', 'A pediatric cardiologist or electrophysiologist covers cardiac conduction and the ECG, AEDs and defibrillation, and sudden cardiac arrest in athletes. Then 5 minutes on “How did you get here?” and 15 minutes of Q&A.'),
+      game('Code Blue', 'Teams run a cardiac arrest with role cards. Rhythm cards decide whether to shock; time penalties show why every minute matters.'),
+    ]),
+  s(7, 'simulation-center', 'Simulation: Down on the Court', ['3.2.9-12.L', '3.2.9-12.M'],
+    ['Run the arrest', 'Find the hidden heart muscle problem'],
+    'Your turn to be the healer.',
+    [
+      sim('case', 'Solve “Down on the Court”', 45, 'CASE-078', 'Run CPR and the AED, then read his ECG and echocardiogram and plan care, including an implantable defibrillator and family screening.'),
+      reflect('debrief', 'Debrief', 10, 'Explain the AED shock using the conduction system.'),
+    ]),
+  s(8, 'study-tables', 'Case conference prep', ['3.5.9-12.O'],
+    ['Build a 6-slide case presentation'],
+    'Your team presents Jordan on Saturday.',
+    [
+      conference('slides', 'Build your six slides', 55, '1. Jordan’s story. 2. ECG and echo. 3. Conduction and arrhythmia physics. 4. Compare with Nadira (long QT) or Aisha (SVT). 5. Treatment and devices. 6. AED access plan.'),
+    ]),
+  s(9, 'cadet-showcase', 'Case conference and Rhythm Keeper badge', ['3.2.9-12.L', '3.2.9-12.M', '3.2.9-12.O', '3.2.9-12.P', '3.2.9-12.Q', '3.2.9-12.R', '3.2.9-12.S', '3.5.9-12.A', '3.5.9-12.O', '3.5.9-12.KK'],
+    ['Present Jordan’s case', 'Pass the unit check and earn the Rhythm Keeper badge'],
+    'Jordan recovers with an implanted defibrillator.',
+    [
+      conference('present', 'Present to the faculty', 60, 'Each team presents for 8 minutes. Faculty ask one physics question.'),
+      caseFile('stretch', 'Stretch case: A Wide QRS After Grandma’s Pills', 20, 'CASE-323', 'Imogen’s QRS is wide. Explain which ion channel the drug blocks.', 'lesson'),
+      check('check', 'Unit check', 20, [
+        'Trace a normal heartbeat through the conduction system.',
+        'Label the parts of an ECG.',
+        'How does an AED work?',
+        'Explain electromagnetic induction and one medical use.',
+        'Why does high potassium change the ECG?',
+        'Describe one part of an emergency action plan.',
+      ]),
+    ]),
+];
+
+// ---------------------------------------------------------------------------
+// Senior Unit 10: Waves, Radiation & Imaging, through Mei (forearm fracture).
+// ---------------------------------------------------------------------------
+export const SENIOR_U10_SESSIONS = [
+  s(1, 'adult-clinic', 'Meet Mei: what the X-ray shows', ['3.2.9-12.H'],
+    ['Frame the questions Mei’s case raises', 'Describe the electromagnetic spectrum', 'Explain X-ray attenuation'],
+    'Mei fell off a skateboard and her forearm hurts.',
+    [
+      video('meet', 'What the X-ray shows', 'Mei’s X-ray is up on the screen. Watch and write your questions.'),
+      reflect('need', 'What do we need to know?', 10, 'Write three questions about how the image is made and what it shows.'),
+      lesson('spectrum', 'Lesson 1: The electromagnetic spectrum', 20, [
+        'Electromagnetic waves range from radio to gamma rays. Higher frequency means shorter wavelength and more energy per photon.',
+        'X-rays have enough energy to ionize atoms, which is why dose matters.',
+        'Calcium in bone absorbs X-rays well, so bone appears white; air absorbs little and appears black.',
+        'Children’s bones have growth plates and can bend or buckle, creating fractures that are easy to miss.',
+        'Doses are kept as low as reasonably achievable.',
+      ], 'Why do doctors avoid unnecessary CT scans in children?'),
+      board('photon', 'Photon energy', 8, 'At the blackboard: E = hf. Compare the energy of a visible-light photon with an X-ray photon about 10,000 times higher in frequency.'),
+      exit(['Why does bone look white on X-ray?', 'What makes X-rays ionizing?']),
+    ]),
+  s(2, CLASS, 'CT, MRI and ultrasound', ['3.2.9-12.T', '3.2.9-12.U'],
+    ['Compare imaging methods by physics, strengths and risks'],
+    'Different questions need different waves.',
+    [
+      lesson('compare', 'Lesson 2: Choosing the right image', 25, [
+        'CT combines many X-ray angles into slices. It is fast but uses more radiation.',
+        'MRI aligns hydrogen nuclei in a strong magnetic field, then radio pulses tip them; their signals build an image with no ionizing radiation.',
+        'Ultrasound uses echoes of high-frequency sound. It is safe and portable but blocked by bone and gas.',
+        'Choosing an image means balancing information, speed, sedation needs and radiation.',
+        'Many conditions in children, like intussusception and appendicitis, can be checked first with ultrasound.',
+      ], 'Which imaging would you choose for a child with a suspected brain tumor? Why?'),
+      caseFile('tumor', 'Case file: Morning Headaches', 15, 'CASE-080', 'Nadia has headaches and a wobbly walk. Solve the case and explain the image choice.'),
+      homework('hw-a', 'Homework Set A', 25, ['Make a comparison table for X-ray, CT, MRI and ultrasound.', 'Explain how MRI makes an image.', 'Explain why ultrasound can’t see through bone.']),
+    ]),
+  s(3, CLASS, 'Radiation therapy and safety', ['3.2.9-12.V', '3.2.9-12.W', '3.2.9-12.X'],
+    ['Explain how radiation treats cancer', 'Evaluate claims about everyday radiation'],
+    'The same physics that reveals tumors can destroy them.',
+    [
+      lesson('therapy', 'Lesson 3: Waves that heal', 25, [
+        'Radiation therapy damages DNA in cancer cells, which repair damage less well than normal cells.',
+        'Beams are shaped and aimed from many angles to concentrate dose on the tumor.',
+        'Proton therapy deposits most energy at a set depth, sparing tissue beyond the tumor.',
+        'Non-ionizing radiation (radio waves, visible light) doesn’t break chemical bonds the way X-rays do; UV is in between and damages skin DNA.',
+        'Evaluate claims by asking about energy, dose, exposure time and quality of evidence.',
+      ], 'Why is UV a skin-cancer risk but phone signals are not considered ionizing?'),
+      atlas('atlas', 'Atlas: Imaging gallery', 15, '/atlas', 'The imaging gallery of the Atlas is being built. Use the Case Library images for now.'),
+      caseFile('retino', 'Case file: The White Glow in the Photo', 20, 'CASE-170', 'Indira has retinoblastoma. Solve the case and compare the imaging and treatment options.', 'lesson'),
+      build('claims', 'Claim check', 40, 'Evaluate three claims about radiation (phones, airport scanners, sunscreen) using the questions from the lesson. Grade each claim’s evidence.'),
+      exit(['How does radiation kill cancer cells?', 'What distinguishes ionizing from non-ionizing radiation?']),
+    ]),
+  s(4, LAB, 'Lab: wave speed and frequency', ['3.2.9-12.T', '3.5.9-12.BB'],
+    ['Measure wave speed, frequency and wavelength', 'Apply the wave equation'],
+    'Every imaging tool obeys v = fλ.',
+    [
+      lab('lab', 'Waves on a string and in a tank', 45, 'Measure wavelength and frequency on a vibrating string or ripple tank at several settings. Verify v = fλ. Then model attenuation by shining light through layers of paper and measuring with a light sensor app.'),
+      reflect('cer', 'Claim, evidence, reasoning', 10, 'Claim: Denser materials attenuate more of a wave. Use your light data.'),
+    ]),
+  s(5, LAB, 'Build: digital images and records', ['3.5.9-12.H', '3.5.9-12.II'],
+    ['Explain how images are stored digitally', 'Consider privacy and security'],
+    'Mei’s X-ray lives in a digital record.',
+    [
+      build('pixels', 'Pixels and privacy', 30, 'Convert a small grayscale image into a grid of numbers. Discuss how resolution and bit depth change file size. List three ways hospitals protect image privacy.'),
+      homework('hw-b', 'Homework Set B', 25, ['Solve the Case Library case “What the X-Ray Shows” at Clinician level.', 'Solve “Knee Pain at Night” and describe the X-ray finding.', 'Write a CER paragraph: “Each imaging tool is chosen by its physics.”']),
+    ]),
+  s(6, 'main-auditorium', 'Speaker and Imaging Detective', ['3.2.9-12.H', '3.2.9-12.U'],
+    ['Hear how radiologists and radiation oncologists work', 'Read images under game pressure'],
+    'A pediatric radiologist explains waves that heal and reveal.',
+    [
+      speaker('Waves That Heal and Reveal', 'A radiologist, radiation oncologist or medical physicist covers how X-ray, CT, MRI and ultrasound work, radiation therapy and radiation safety. Then 5 minutes on “How did you get here?” and 15 minutes of Q&A.'),
+      game('Imaging Detective', 'Teams see image cards and race to name the modality, the physics and the diagnosis.'),
+    ]),
+  s(7, 'simulation-center', 'Simulation: What the X-Ray Shows', ['3.2.9-12.H'],
+    ['Read the X-ray', 'Choose treatment'],
+    'Your turn to be the healer.',
+    [
+      sim('case', 'Solve “What the X-Ray Shows”', 45, 'CASE-079', 'Examine Mei’s arm, read her X-ray, find the subtle fracture and plan treatment.'),
+      reflect('debrief', 'Debrief', 10, 'Explain why bone looked white on her film.'),
+    ]),
+  s(8, 'study-tables', 'Case conference prep', ['3.5.9-12.II'],
+    ['Build a 6-slide case presentation'],
+    'Your team presents Mei on Saturday.',
+    [
+      conference('slides', 'Build your six slides', 55, '1. Mei’s story. 2. The X-ray. 3. Imaging physics. 4. Compare with Nadia (MRI) or Brennan (bone tumor). 5. Treatment. 6. Radiation safety.'),
+    ]),
+  s(9, 'cadet-showcase', 'Case conference and Imaging Scholar badge', ['3.2.9-12.H', '3.2.9-12.T', '3.2.9-12.U', '3.2.9-12.V', '3.2.9-12.W', '3.2.9-12.X', '3.5.9-12.H', '3.5.9-12.BB', '3.5.9-12.II'],
+    ['Present Mei’s case', 'Pass the unit check and earn the Imaging Scholar badge'],
+    'Mei’s fracture heals in a cast.',
+    [
+      conference('present', 'Present to the faculty', 60, 'Each team presents for 8 minutes. Faculty ask one physics question.'),
+      caseFile('stretch', 'Stretch case: Pain That Comes in Waves', 20, 'CASE-237', 'Brielle may have a kidney stone. Which imaging would you choose first, and why?', 'lesson'),
+      check('check', 'Unit check', 20, [
+        'Order the electromagnetic spectrum by energy.',
+        'Explain how MRI makes an image.',
+        'Compare CT and ultrasound for a child.',
+        'How does radiation therapy work?',
+        'Verify v = fλ with your lab data.',
+        'Evaluate one claim about radiation.',
+      ]),
+    ]),
+];
+
+// ---------------------------------------------------------------------------
+// Senior Unit 11: Planetary Health & Space Medicine, through Commander Okafor.
+// ---------------------------------------------------------------------------
+export const SENIOR_U11_SESSIONS = [
+  s(1, 'adult-clinic', 'Meet Commander Okafor: back from orbit', ['3.3.9-12.A'],
+    ['Frame the questions her case raises', 'Explain what gravity does for bones', 'Connect bone loss to kidney stones'],
+    'Commander Okafor just spent six months on the space station. Now she has a kidney stone and weaker bones.',
+    [
+      video('meet', 'Back from orbit', 'The commander describes life in microgravity. Watch and write your questions.'),
+      reflect('need', 'What do we need to know?', 10, 'Write three questions about how space changed her body.'),
+      lesson('gravity', 'Lesson 1: Living without weight', 20, [
+        'Bone constantly remodels: osteoblasts build and osteoclasts break down. Load from gravity signals bone to stay strong.',
+        'In microgravity, bone breakdown outpaces building, especially in the hips and spine.',
+        'Calcium released from bone is filtered by the kidneys, raising stone risk.',
+        'Fluids shift toward the head, muscles weaken and the heart adapts.',
+        'Exercise machines, diet and medicines help astronauts protect bone.',
+      ], 'How would you design an experiment to test whether exercise protects bone in space?'),
+      board('orbit', 'Gravity and orbits', 8, 'At the blackboard: why are astronauts “weightless” even though gravity at the station is about 90% of Earth’s? Use free fall to explain.'),
+      exit(['Why do astronauts lose bone?', 'How does bone loss raise kidney stone risk?']),
+    ]),
+  s(2, CLASS, 'Earth systems and climate', ['3.3.9-12.F', '3.3.9-12.G'],
+    ['Explain the greenhouse effect', 'Interpret climate data'],
+    'From orbit, the commander watched hurricanes form and heat spread.',
+    [
+      lesson('climate', 'Lesson 2: The greenhouse effect and health', 25, [
+        'Greenhouse gases absorb infrared radiation from Earth’s surface and re-emit it, warming the planet.',
+        'Rising CO2 from fossil fuels is the main driver of recent warming.',
+        'Warming brings more extreme heat, heavier rain, stronger storms and longer pollen and tick seasons.',
+        'Older adults, babies, outdoor workers and people without air conditioning face the most risk.',
+        'Health systems are both affected by and contributors to emissions.',
+      ], 'Why does climate change affect health unequally?'),
+      caseFile('heat', 'Case file: The Fourth Day of the Heat Wave', 15, 'CASE-082', 'Mrs. Price is found confused during a heat wave. Solve the case and connect it to climate data.'),
+      homework('hw-a', 'Homework Set A', 25, ['Explain the greenhouse effect with a diagram.', 'Describe three climate-related health risks.', 'Identify which groups face the most risk and why.']),
+    ]),
+  s(3, CLASS, 'Disasters and resilience', ['3.3.9-12.H', '3.4.9-12.B'],
+    ['Describe how disasters disrupt health', 'Plan for resilient care'],
+    'Hurricanes, floods and wildfires fill emergency departments.',
+    [
+      lesson('disaster', 'Lesson 3: Disaster medicine', 25, [
+        'Disasters cause injuries, drowning, carbon monoxide poisoning from generators and gaps in chronic care (dialysis, insulin).',
+        'Triage sorts patients by urgency when resources are limited.',
+        'Food insecurity after disasters and droughts can lead to malnutrition.',
+        'Resilient health systems have backup power, supplies and plans to reach vulnerable patients.',
+        'Space medicine and disaster medicine share lessons: limited resources, remote care and planning ahead.',
+      ], 'What would a dialysis patient need before a hurricane?'),
+      atlas('atlas', 'Atlas: Bones and minerals', 15, '/atlas', 'The Bones wing of the Atlas is being built. Use the bone-remodeling diagram in your ROUNDS Journal.'),
+      caseFile('kwash', 'Case file: Swollen but Starving', 20, 'CASE-350', 'Baraka arrived from a refugee camp undernourished. Solve the case and connect food security to planetary health.', 'lesson'),
+      build('triage', 'Disaster triage exercise', 40, 'Sort 20 patient cards from a hurricane scenario into triage groups. Identify which needs (dialysis, insulin, oxygen) require advance planning.'),
+      exit(['Name three disaster-related health risks.', 'What is triage?']),
+    ]),
+  s(4, LAB, 'Lab: climate and health data, and orbits', ['3.3.9-12.I', '3.4.9-12.D', '3.5.9-12.D'],
+    ['Model climate data against health outcomes', 'Model orbits and gravity'],
+    'You will analyze real-style climate data and model an orbit.',
+    [
+      lab('lab', 'Heat and ER visits; orbit model', 45, 'Part 1: graph daily temperature against heat-related emergency visits in a provided data set; find the threshold where visits climb. Part 2: model an orbit with a ball on a string or an online simulation; change speed and radius.'),
+      reflect('cer', 'Claim, evidence, reasoning', 10, 'Claim: Heat-related visits rise above a temperature threshold. Use your graph.'),
+    ]),
+  s(5, LAB, 'Build: a sustainable hospital plan', ['3.4.9-12.G', '3.5.9-12.T'],
+    ['Design changes that reduce a hospital’s emissions and improve resilience'],
+    'The hospital wants to cut emissions and stay open in storms.',
+    [
+      build('plan', 'Sustainability plan', 30, 'Design three changes (energy, anesthetic gases, supply chain) and two resilience steps (backup power, cooling centers). Estimate which has the biggest impact and why.'),
+      homework('hw-b', 'Homework Set B', 25, ['Solve the Case Library case “Back From Orbit” at Clinician level.', 'Solve “The Generator in the Garage” and connect it to storm preparedness.', 'Write a CER paragraph: “Planetary health is human health.”']),
+    ]),
+  s(6, 'main-auditorium', 'Speaker and Mission to Mars', ['3.3.9-12.A', '3.5.9-12.CC'],
+    ['Hear from a space medicine or climate health expert', 'Plan a mission under game pressure'],
+    'A space medicine or climate health expert explains medicine beyond Earth.',
+    [
+      speaker('Medicine Beyond Earth', 'A flight surgeon, space physiologist or climate health physician covers space physiology, climate change and health, and disaster medicine. Then 5 minutes on “How did you get here?” and 15 minutes of Q&A.'),
+      game('Mission to Mars', 'Teams plan a crewed mission with limited mass. Choose medical supplies, exercise gear and food; event cards test your choices.'),
+    ]),
+  s(7, 'simulation-center', 'Simulation: Back From Orbit', ['3.3.9-12.A'],
+    ['Diagnose and treat the kidney stone', 'Plan bone recovery'],
+    'Your turn to be the healer.',
+    [
+      sim('case', 'Solve “Back From Orbit”', 45, 'CASE-081', 'Take the history, examine her, read urine and imaging results, treat the stone and plan bone rehabilitation.'),
+      reflect('debrief', 'Debrief', 10, 'Explain the link between gravity and her kidney stone.'),
+    ]),
+  s(8, 'study-tables', 'Case conference prep', ['3.5.9-12.T'],
+    ['Build a 6-slide case presentation'],
+    'Your team presents Commander Okafor on Saturday.',
+    [
+      conference('slides', 'Build your six slides', 55, '1. Her story. 2. Labs and imaging. 3. Bone remodeling and gravity. 4. Compare with Mrs. Price (heat wave) or Baraka (food security). 5. Treatment and rehab. 6. Lessons for Earth: resilience and sustainability.'),
+    ]),
+  s(9, 'cadet-showcase', 'Case conference and Planetary Healer badge', ['3.3.9-12.A', '3.3.9-12.F', '3.3.9-12.G', '3.3.9-12.H', '3.3.9-12.I', '3.4.9-12.B', '3.4.9-12.D', '3.4.9-12.G', '3.5.9-12.D', '3.5.9-12.F', '3.5.9-12.T', '3.5.9-12.CC'],
+    ['Present the case', 'Pass the unit check and earn the Planetary Healer badge'],
+    'The commander rebuilds her bone strength.',
+    [
+      conference('present', 'Present to the faculty', 60, 'Each team presents for 8 minutes. Faculty ask one systems question.'),
+      caseFile('stretch', 'Stretch case: Bowed Legs and Late Walking', 20, 'CASE-262', 'Amani has rickets. How do sunlight and vitamin D connect bone health on Earth and in space?', 'lesson'),
+      check('check', 'Unit check', 20, [
+        'Explain how microgravity causes bone loss.',
+        'Describe the greenhouse effect.',
+        'Name three health effects of climate change.',
+        'What is triage?',
+        'What did your heat data show?',
+        'Name one way hospitals can reduce emissions.',
+      ]),
+    ]),
+];
+
+// ---------------------------------------------------------------------------
+// Senior Unit 12: Health Tech Design & Innovation (capstone).
+// ---------------------------------------------------------------------------
+export const SENIOR_U12_SESSIONS = [
+  s(1, 'cadet-showcase', 'Find a real patient problem', ['3.5.9-12.B', '3.5.9-12.C'],
+    ['Review patients from the program', 'Define a problem with a measurable outcome'],
+    'Every case this year revealed a gap in care.',
+    [
+      reflect('look', 'Look back', 15, 'From your ROUNDS Journal, list three patients and the gap each faced: adherence, access, a device or information.'),
+      lesson('hcd', 'Lesson 1: Human-centered design', 20, [
+        'Start with empathy: understand users, families and clinicians.',
+        'Define the problem with a measurable outcome (“reduce missed hydroxyurea doses by half”).',
+        'Ideate broadly, prototype quickly, test with users and iterate.',
+        'Consider equity: who could be left out by cost, language, disability or internet access?',
+      ], 'Write a measurable problem statement for one patient.'),
+      caseFile('kayla', 'Revisit: Pain That Moves to the Chest', 15, 'CASE-018', 'Revisit Kayla. What tool could prevent her next admission?', 'lesson'),
+      exit(['Write your problem statement.', 'Who is your user?']),
+    ]),
+  s(2, CLASS, 'Research and requirements', ['3.5.9-12.I', '3.5.9-12.L'],
+    ['Interview users', 'Write design requirements'],
+    'Requirements come from users and evidence.',
+    [
+      lesson('reqs', 'Lesson 2: From interviews to requirements', 20, [
+        'Use open-ended interviews and observation.',
+        'Turn insights into requirements: must-have, should-have, nice-to-have.',
+        'Search the literature and existing products before building.',
+        'Health data needs privacy and security from the start.',
+      ], 'What would a teen with diabetes say is the hardest part of their day?'),
+      caseFile('cf', 'Revisit: Salty Kisses', 15, 'CASE-113', 'Mateus has cystic fibrosis with daily treatments. List the moments a tool could help his family.'),
+      homework('interview', 'Interview homework', 25, ['Interview a potential user (or proxy) and write five insights.', 'Write three must-have requirements.']),
+    ]),
+  s(3, CLASS, 'Systems thinking and regulation', ['3.5.9-12.M', '3.5.9-12.N'],
+    ['Map the health system around your problem', 'Explain FDA device classes'],
+    'A great device can fail if it doesn’t fit the system.',
+    [
+      lesson('fda', 'Lesson 3: Systems and regulation', 25, [
+        'Map stakeholders: patients, families, clinicians, payers and regulators.',
+        'The FDA classifies devices by risk (Class I low to Class III high); higher risk requires more evidence.',
+        'Software can be a medical device if it diagnoses or treats.',
+        'Clinical trials test safety and effectiveness; usability testing finds design errors.',
+        'Ethics: informed consent, privacy and fair access.',
+      ], 'What class might your device be, and why?'),
+      build('map', 'Stakeholder map and risk', 60, 'Draw a stakeholder map and a risk analysis (what could go wrong, how bad, how likely, how to prevent it).'),
+      atlas('atlas', 'Atlas research', 15, '/atlas/blood/red-blood-cells', 'Use the Atlas and Case Library to confirm the science behind your design.'),
+      exit(['Name two stakeholders and their needs.', 'What is one risk and its mitigation?']),
+    ]),
+  s(4, LAB, 'Prototype and simulate', ['3.5.9-12.P', '3.5.9-12.Q', '3.5.9-12.R'],
+    ['Build a prototype', 'Model performance'],
+    'Build it, model it, then test it.',
+    [
+      lab('build', 'Prototype and model', 45, 'Build a prototype (physical, app mockup or circuit). Create a simple model or spreadsheet to predict performance (battery life, adherence improvement, cost).'),
+      reflect('plan', 'Test plan', 10, 'Write a test protocol with measurable outcomes and a sample size.'),
+    ]),
+  s(5, LAB, 'Test and iterate', ['3.5.9-12.S', '3.5.9-12.T', '3.5.9-12.U', '3.5.9-12.V'],
+    ['Run user tests', 'Analyze data and iterate'],
+    'Evidence drives the next version.',
+    [
+      lab('test', 'User test and iterate', 40, 'Test with at least five users. Measure task success and errors. Make one major change and retest.'),
+      homework('hw', 'Homework: design history file', 20, ['Document requirements, tests, results and changes in a design history file.', 'Write a one-paragraph privacy and equity statement.']),
+    ]),
+  s(6, 'main-auditorium', 'Speaker and mock FDA review', ['3.5.9-12.X', '3.5.9-12.Y', '3.5.9-12.Z'],
+    ['Hear how health tech is built and launched', 'Defend your design in a mock review'],
+    'A health-tech founder or regulatory expert explains building health tech that matters.',
+    [
+      speaker('Building Health Tech That Matters', 'A health-tech founder, biomedical engineer or regulatory scientist covers human-centered design, FDA and regulation, and launching a device. Then 5 minutes on “How did you get here?” and 15 minutes of Q&A.'),
+      game('Mock FDA review', 'Teams present their design history file to a panel playing FDA reviewers, who ask about risk, evidence and usability.'),
+    ]),
+  s(7, 'simulation-center', 'Clinical simulation test', ['3.5.9-12.DD'],
+    ['Test the design in a realistic clinical scenario'],
+    'Put the device in a clinical workflow.',
+    [
+      lab('clinical', 'Simulation test', 40, 'Run your design through a clinical scenario in the simulation center with a “patient,” “nurse” and “doctor.” Record workflow problems.'),
+      reflect('debrief', 'Debrief', 15, 'What did the clinical workflow reveal that user tests missed?'),
+    ]),
+  s(8, 'study-tables', 'Demo Day prep', ['3.5.9-12.NN', '3.5.9-12.OO'],
+    ['Build a 5-minute pitch with evidence'],
+    'Demo Day is next.',
+    [
+      conference('pitch', 'Build your pitch', 55, '1. The patient and problem. 2. The solution and how it works. 3. Evidence from tests. 4. Regulation, risk and equity. 5. Business model and next steps.'),
+    ]),
+  s(9, 'cadet-showcase', 'Demo Day and Senior Innovator badge', ['3.5.9-12.B', '3.5.9-12.C', '3.5.9-12.I', '3.5.9-12.L', '3.5.9-12.M', '3.5.9-12.N', '3.5.9-12.P', '3.5.9-12.Q', '3.5.9-12.R', '3.5.9-12.S', '3.5.9-12.T', '3.5.9-12.U', '3.5.9-12.V', '3.5.9-12.X', '3.5.9-12.Y', '3.5.9-12.Z', '3.5.9-12.DD', '3.5.9-12.NN', '3.5.9-12.OO', '3.5.9-12.PP'],
+    ['Pitch at Demo Day', 'Earn the Senior Innovator badge and the Senior Cadet Certificate'],
+    'Your design, your patients.',
+    [
+      conference('present', 'Demo Day', 80, 'Each team pitches for 5 minutes with a live demo, then takes 5 minutes of questions from a panel of clinicians, engineers and investors.'),
+      check('check', 'Capstone reflection', 20, [
+        'What was your measurable problem statement?',
+        'How did users change your design?',
+        'What FDA class would your device be, and why?',
+        'What did your tests show?',
+        'How does your design address equity and privacy?',
+      ]),
+    ]),
+];

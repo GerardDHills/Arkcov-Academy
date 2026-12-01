@@ -6,6 +6,7 @@ import Icon from '@/components/Icon';
 import Scene from '@/components/classroom/Scene';
 import useCourseProgress from '@/components/courses/useCourseProgress';
 import { programBySlug, unitBySlug, RHYTHM, activityKey, doable } from '@/lib/curriculum';
+import { CASE_BANK } from '@/lib/units/caseBank';
 import r from '@/components/classroom/room.module.css';
 import s from '@/components/courses/courses.module.css';
 
@@ -16,6 +17,7 @@ export default function UnitPage({ params }) {
   const { done, err } = useCourseProgress();
   if (!p || !u) notFound();
 
+  const bank = CASE_BANK[`${p.slug}/${u.slug}`] || [];
   const weeks = RHYTHM.map((w) => ({ ...w, sessions: (u.sessions || []).filter((se) => se.week === w.week) }));
 
   return (
@@ -86,6 +88,24 @@ export default function UnitPage({ params }) {
             </section>
           ))}
         </div>
+
+        {bank.length > 0 && (
+          <section className={s.week} style={{ marginTop: 36 }}>
+            <h2><em>Case bank</em>More patients for this unit</h2>
+            <p className={r.muted} style={{ margin: '0 0 14px', fontSize: 14.5 }}>
+              These cases use the same science. Teachers can assign them as extra homework, warm-ups or conference comparisons; cadets can solve them any time.
+            </p>
+            <div className={s.sessions}>
+              {bank.map(([code, title, name, system]) => (
+                <Link key={code} href={`/cases/code/${code}`} className={`${s.panel} ${s.session}`}>
+                  <span className={s.label}>{code} · {system}</span>
+                  <b>{title}</b>
+                  <div className={s.meta}><span><Icon name="stethoscope" size={13} /> {name}</span></div>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </Scene>
   );
