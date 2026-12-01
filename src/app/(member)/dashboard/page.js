@@ -72,7 +72,7 @@ export default function DashboardPage() {
         <Link href="/walkthrough" className={styles.guide}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/campus/img/campus-map.jpg" alt="" />
-          <span><b>Walk the campus</b><small>Step inside every building with {GUIDE.name}</small></span>
+          <span><b>Walk the campus</b><small>Step inside every building with Nazareth or Mercy</small></span>
           <Icon name="map" size={18} />
         </Link>
         {resume && (
