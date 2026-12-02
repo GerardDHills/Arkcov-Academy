@@ -1,3 +1,5 @@
+import { EPISODES, SHOW } from '@/lib/podcast';
+
 // Library items that ship with the site itself (not stored in the database).
 // /api/content merges these in with the admin-managed rows.
 export const BUILTIN_CONTENT = [
@@ -37,6 +39,25 @@ export const BUILTIN_CONTENT = [
     featured: false,
     sort_order: 0,
   },
+  // "Rounds with Nazareth & Mercy" — one library card per episode.
+  ...EPISODES.map((e) => ({
+    id: `podcast-rounds-${e.slug}`,
+    title: `Rounds Ep. ${e.number}: ${e.title}`,
+    description: e.summary,
+    type: 'podcast',
+    thumbnail_url: `/podcast/ep-${e.slug}.jpg`,
+    trailer_url: null,
+    media_url: `/podcast/${e.slug}.mp3`,
+    transcript_url: `/podcast?ep=${e.slug}`,
+    access_level: 'free',
+    category: SHOW.title,
+    tags: ['podcast', 'Nazareth', 'Mercy'],
+    duration_minutes: 3,
+    release_year: 2026,
+    rating: 'TV-G',
+    featured: false,
+    sort_order: e.number,
+  })),
 ];
 
 export function builtinContentFor({ type, featured } = {}) {

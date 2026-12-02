@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Icon from '@/components/Icon';
 import Scene from '@/components/classroom/Scene';
 import { SHOW, EPISODES, stripCues, audioFor } from '@/lib/podcast';
@@ -11,6 +11,13 @@ const HOSTS = { nazareth: { name: 'Nazareth', face: '/guide/nazareth-face.jpg?v=
 
 export default function Podcast() {
   const [open, setOpen] = useState(EPISODES[0].slug);
+  useEffect(() => {
+    const ep = new URLSearchParams(window.location.search).get('ep');
+    if (ep && EPISODES.some((e) => e.slug === ep)) {
+      setOpen(ep);
+      setTimeout(() => document.getElementById(`ep-${ep}`)?.scrollIntoView({ block: 'start' }), 80);
+    }
+  }, []);
   const [playing, setPlaying] = useState(null);
   const audio = useRef({});
 
@@ -35,7 +42,7 @@ export default function Podcast() {
 
         <ol className={s.list}>
           {EPISODES.map((e) => (
-            <li key={e.slug} className={`${r.glass} ${s.ep} ${playing === e.slug ? s.now : ''}`}>
+            <li key={e.slug} id={`ep-${e.slug}`} className={`${r.glass} ${s.ep} ${playing === e.slug ? s.now : ''}`}>
               <div className={s.epHead}>
                 <span className={s.num}>{e.number}</span>
                 <div className={s.epText}>
