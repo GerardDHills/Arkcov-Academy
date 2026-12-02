@@ -3,7 +3,7 @@
 .cover { width: min(280px, 70vw); height: auto; aspect-ratio: 1; object-fit: cover; display: block; border-radius: 18px; box-shadow: 0 24px 60px rgba(0,0,0,.45); border: 1px solid rgba(201,151,63,.5); }
 .count { color: var(--gold-light); font-weight: 800; letter-spacing: .04em; }
 .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-.ep { padding: 18px 20px; }
+.ep { scroll-margin-top: 90px; padding: 18px 20px; }
 .now { border-color: var(--gold) !important; box-shadow: 0 0 0 1px var(--gold), 0 20px 60px rgba(0,0,0,.35) !important; }
 .epHead { display: flex; gap: 16px; align-items: flex-start; }
 .num { font-family: var(--font-display); font-size: 2.2rem; color: var(--gold-light); line-height: 1; min-width: 28px; }

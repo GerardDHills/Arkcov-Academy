@@ -296,6 +296,7 @@ function DetailModal({ item, onClose }) {
   const videoRef = useRef(null);
   const mediaUrl = item.media_url || item.trailer_url;
   const isYT = isYouTubeUrl(mediaUrl);
+  const isAudio = /\.(mp3|m4a|wav|ogg)(\?|$)/i.test(mediaUrl || '');
 
   return (
     <div className={styles.modal} onClick={onClose}>
@@ -312,6 +313,11 @@ function DetailModal({ item, onClose }) {
               allowFullScreen
               style={{ border: 'none', width: '100%', height: '100%' }}
             />
+          ) : isAudio ? (
+            <div className={styles.modalAudio}>
+              {item.thumbnail_url && <img src={item.thumbnail_url} alt={item.title} className={styles.modalThumb} />}
+              <audio src={mediaUrl} controls autoPlay className={styles.modalAudioPlayer} />
+            </div>
           ) : mediaUrl ? (
             <video
               ref={videoRef}
@@ -344,6 +350,9 @@ function DetailModal({ item, onClose }) {
             {item.category && <span>{item.category}</span>}
           </div>
           <p className={styles.modalDesc}>{item.description}</p>
+          {item.transcript_url && (
+            <a href={item.transcript_url} className={styles.modalTranscript}>Read the transcript →</a>
+          )}
           {item.tags && item.tags.length > 0 && (
             <div className={styles.modalTagsList}>
               {item.tags.map((tag, i) => (
