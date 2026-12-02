@@ -7,6 +7,8 @@ import { ArkcovCrest } from '@/components/BrandMark';
 import {
   QUESTIONS, SUPERPOWERS, SUPERPOWER_ORDER, LEVELS, ASSESSMENT_VERSION, calculateSuperpowers,
 } from '@/lib/superpowers';
+import HouseJoin from '@/components/houses/HouseJoin';
+import { HOUSES } from '@/lib/houseDefs';
 import styles from './superpower.module.css';
 
 const STORAGE_KEY = 'arkcov-ssa-v1';
@@ -369,6 +371,8 @@ function Results({ result, headingRef, restart }) {
           {top.map((r) => <p key={r.key} className={styles.resultText}>{SUPERPOWERS[r.key].result}</p>)}
         </div>
       </header>
+
+      <HouseJoin powers={top.map((r) => r.key)} houses={HOUSES} />
 
       <div className={styles.resultGrid}>
         <div className={styles.panel}>
