@@ -5,12 +5,13 @@ import Icon from '@/components/Icon';
 import { useAuth } from '@/components/AuthProvider';
 import Link from 'next/link';
 import { GUIDE, startTour } from '@/lib/tour';
+import TodayCard from '@/components/today/TodayCard';
 import styles from './dashboard.module.css';
 
 const quickLinks = [
   { href: '/explore?type=course', icon: 'book', label: 'Video Lessons', desc: 'Watch-and-learn lessons, at your pace' },
   { href: '/explore?type=movie', icon: 'film', label: 'Movies', desc: 'Watch medical entertainment' },
-  { href: '/explore?type=podcast', icon: 'mic', label: 'Podcasts', desc: 'Listen and learn' },
+  { href: '/podcast', icon: 'mic', label: 'Podcast', desc: 'Rounds with Nazareth & Mercy' },
   { href: '/explore?type=tv_show', icon: 'tv', label: 'TV Shows', desc: 'Binge health science' },
   { href: '/explore?type=animated_short', icon: 'sparkle', label: 'Animated Shorts', desc: 'Warriors Thrive and more' },
   { href: '/explore?type=interactive_game', icon: 'game', label: 'Games', desc: 'Play Warriors Thrive' },
@@ -61,6 +62,8 @@ export default function DashboardPage() {
         </div>
       </div>
 
+      <TodayCard />
+
       <section className={styles.academy} aria-labelledby="academy-title" data-tour="doors">
         <h2 id="academy-title" className={styles.sectionTitle}>Your Academy</h2>
         <button type="button" className={styles.guide} onClick={startTour} data-tour="tour-button">
@@ -94,7 +97,9 @@ export default function DashboardPage() {
             { href: '/cases', icon: 'stethoscope', label: 'Case Library', desc: 'Solve patient cases, from clinic to emergency' },
             { href: '/atlas', icon: 'heart', label: 'Body Atlas', desc: 'Anatomy to bedside, all connected' },
             { href: '/passport', icon: 'award', label: 'Cadet Passport', desc: 'Stamps, honors and your journal' },
-            { href: '/superpower', icon: 'sparkle', label: 'Superpower Assessment', desc: 'Discover your social superpower' },
+            { href: '/superpower', icon: 'sparkle', label: 'Superpower Assessment', desc: 'Discover your superpower and your house' },
+            { href: '/house-cup', icon: 'award', label: 'House Cup', desc: 'Standings for all seven houses' },
+            { href: '/wellness', icon: 'pulse', label: 'Sports & Wellness', desc: 'Log games and workouts for house points' },
             { href: '/classroom/gaming-hall', icon: 'game', label: 'Gaming Hall', desc: 'Games by medical specialty' },
             { href: '/campus', icon: 'compass', label: 'Campus Map', desc: 'Walk the grounds' },
           ].map((d) => (
