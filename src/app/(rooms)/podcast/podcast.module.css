@@ -16,3 +16,9 @@
 .line img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; flex: none; border: 1px solid var(--gold); margin-top: 2px; }
 .line b { color: var(--ink); margin-right: 4px; }
 .note { margin-top: 22px; font-size: 13px; color: var(--ink-faint); }
+
+.seasonBlurb { margin: 4px 0 0; color: rgba(246, 238, 222, 0.75); font-size: 0.95rem; }
+.seasons { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.seasonTab { border: 1px solid rgba(214, 170, 92, 0.55); background: transparent; color: #f6eede; padding: 7px 16px; border-radius: 999px; font-weight: 700; cursor: pointer; font: inherit; font-weight: 700; }
+.seasonTab:hover { background: rgba(214, 170, 92, 0.15); }
+.seasonOn { background: #d6aa5c; color: #0d1730; border-color: #d6aa5c; }

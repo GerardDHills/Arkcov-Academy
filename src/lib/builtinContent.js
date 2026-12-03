@@ -40,9 +40,9 @@ export const BUILTIN_CONTENT = [
     sort_order: 0,
   },
   // "Rounds with Nazareth & Mercy" — one library card per episode.
-  ...EPISODES.map((e) => ({
+  ...[...EPISODES].sort((a, b) => b.season - a.season || a.number - b.number).map((e) => ({
     id: `podcast-rounds-${e.slug}`,
-    title: `Rounds Ep. ${e.number}: ${e.title}`,
+    title: `Rounds S${e.season} Ep. ${e.number}: ${e.title}`,
     description: e.summary,
     type: 'podcast',
     thumbnail_url: `/podcast/ep-${e.slug}.jpg`,
@@ -50,13 +50,13 @@ export const BUILTIN_CONTENT = [
     media_url: `/podcast/${e.slug}.mp3`,
     transcript_url: `/podcast?ep=${e.slug}`,
     access_level: 'free',
-    category: SHOW.title,
+    category: `${SHOW.title} · Season ${e.season}`,
     tags: ['podcast', 'Nazareth', 'Mercy'],
-    duration_minutes: 3,
+    duration_minutes: e.minutes || 3,
     release_year: 2026,
     rating: 'TV-G',
     featured: false,
-    sort_order: e.number,
+    sort_order: (2 - e.season) * 10 + e.number,
   })),
 ];
 
