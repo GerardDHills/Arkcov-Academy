@@ -39,6 +39,24 @@ export const BUILTIN_CONTENT = [
     featured: false,
     sort_order: 0,
   },
+  {
+    id: 'movie-james-for-president',
+    title: 'James for President',
+    description:
+      'An Arkcov Studios film. After fourteen-year-old James loses his father, Councilman Carson, to violence on Chicago’s South Side, a glowing medallion lets him hear his father’s voice — and he decides to run for president to finish the work his father began. A story about grief, courage and a neighborhood choosing a new beginning.',
+    type: 'movie',
+    thumbnail_url: '/images/posters/james-for-president.jpg',
+    trailer_url: null,
+    media_url: '/videos/james-for-president.mp4',
+    access_level: 'free',
+    category: 'Arkcov Studios',
+    tags: ['movie', 'animated', 'family', 'community', 'Arkcov Studios'],
+    duration_minutes: 4,
+    release_year: 2026,
+    rating: 'TV-PG',
+    featured: false,
+    sort_order: 0,
+  },
   // "Rounds with Nazareth & Mercy" — one library card per episode.
   ...[...EPISODES].sort((a, b) => b.season - a.season || a.number - b.number).map((e) => ({
     id: `podcast-rounds-${e.slug}`,
