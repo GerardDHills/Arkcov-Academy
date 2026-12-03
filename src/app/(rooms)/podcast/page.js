@@ -3,17 +3,23 @@
 import { useEffect, useRef, useState } from 'react';
 import Icon from '@/components/Icon';
 import Scene from '@/components/classroom/Scene';
-import { SHOW, EPISODES, stripCues, audioFor } from '@/lib/podcast';
+import { SHOW, SEASONS, EPISODES, stripCues, audioFor } from '@/lib/podcast';
 import r from '@/components/classroom/room.module.css';
 import s from './podcast.module.css';
 
 const HOSTS = { nazareth: { name: 'Nazareth', face: '/guide/nazareth-face.jpg?v=2' }, mercy: { name: 'Mercy', face: '/guide/mercy-face.jpg' } };
 
 export default function Podcast() {
-  const [open, setOpen] = useState(EPISODES[0].slug);
+  const latest = SEASONS[SEASONS.length - 1];
+  const [season, setSeason] = useState(latest.number);
+  const [open, setOpen] = useState(EPISODES.find((e) => e.season === latest.number).slug);
+  const list = EPISODES.filter((e) => e.season === season);
+  const seasonInfo = SEASONS.find((x) => x.number === season);
   useEffect(() => {
     const ep = new URLSearchParams(window.location.search).get('ep');
-    if (ep && EPISODES.some((e) => e.slug === ep)) {
+    const hit = EPISODES.find((e) => e.slug === ep);
+    if (hit) {
+      setSeason(hit.season);
       setOpen(ep);
       setTimeout(() => document.getElementById(`ep-${ep}`)?.scrollIntoView({ block: 'start' }), 80);
     }
@@ -31,17 +37,32 @@ export default function Podcast() {
       <div className={r.wrap} style={{ padding: '100px 0 90px' }}>
         <section className={s.hero}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={SHOW.art} alt="Rounds with Nazareth and Mercy podcast cover" className={s.cover} />
+          <img src={seasonInfo.art} alt={`Rounds with Nazareth and Mercy, Season ${season} cover`} className={s.cover} />
           <div>
             <p className={r.eyebrow}>Arkcov Academy Channel · Podcast</p>
             <h1 className={r.title}>{SHOW.title}</h1>
             <p className={r.lede}>{SHOW.tagline}</p>
-            <p className={s.count}>{EPISODES.length} episodes · Season 1</p>
+            <p className={s.count}>Season {season} · {list.length} episodes</p>
+            <p className={s.seasonBlurb}>{seasonInfo.blurb}</p>
+            <div className={s.seasons} role="tablist" aria-label="Seasons">
+              {SEASONS.map((x) => (
+                <button
+                  key={x.number}
+                  type="button"
+                  role="tab"
+                  aria-selected={season === x.number}
+                  className={`${s.seasonTab} ${season === x.number ? s.seasonOn : ''}`}
+                  onClick={() => { setSeason(x.number); setOpen(EPISODES.find((e) => e.season === x.number).slug); }}
+                >
+                  Season {x.number}
+                </button>
+              ))}
+            </div>
           </div>
         </section>
 
         <ol className={s.list}>
-          {EPISODES.map((e) => (
+          {list.map((e) => (
             <li key={e.slug} id={`ep-${e.slug}`} className={`${r.glass} ${s.ep} ${playing === e.slug ? s.now : ''}`}>
               <div className={s.epHead}>
                 <span className={s.num}>{e.number}</span>
