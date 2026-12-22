@@ -37,6 +37,7 @@ export default function Navbar() {
             <li><Link href="/courses" onClick={() => setMenuOpen(false)}>Courses</Link></li>
             <li><Link href="/classroom" onClick={() => setMenuOpen(false)}>Classrooms</Link></li>
             <li><Link href="/cases" onClick={() => setMenuOpen(false)}>Cases</Link></li>
+            <li><Link href="/study" onClick={() => setMenuOpen(false)}>Study</Link></li>
             <li><Link href="/atlas" onClick={() => setMenuOpen(false)}>Atlas</Link></li>
             <li><Link href="/passport" onClick={() => setMenuOpen(false)}>Passport</Link></li>
             <li><a href="/campus" onClick={() => setMenuOpen(false)}>Campus</a></li>

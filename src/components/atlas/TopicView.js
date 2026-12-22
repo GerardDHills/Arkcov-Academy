@@ -8,6 +8,7 @@ import { useLevel, LevelToggle, useCaseIndex } from './useLevel';
 import BloodSmear from './BloodSmear';
 import Pathway from './Pathway';
 import OxygenCurve from './OxygenCurve';
+import SaveToNotes from '@/components/study/SaveToNotes';
 import s from './atlas.module.css';
 
 const Body3D = dynamic(() => import('./Body3D'), { ssr: false });
@@ -20,8 +21,13 @@ const LAYERS = [
   ['clinical', 'Clinical', 'What healers see'],
 ];
 
-function Quiz({ items }) {
+function Quiz({ items, slug }) {
   const [ans, setAns] = useState({});
+  const pick = (i, j) => {
+    setAns((a) => ({ ...a, [i]: j }));
+    // Study Hall uses quick-check answers to decide what to review more often.
+    fetch('/api/study/evidence', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ source: 'atlas', slug, index: i, choice: j }) }).catch(() => {});
+  };
   return (
     <div className={s.quiz}>
       {items.map((q, i) => {
@@ -31,7 +37,7 @@ function Quiz({ items }) {
             <b>{i + 1}. {q.q}</b>
             <div className={s.opts}>
               {q.options.map((o, j) => (
-                <button key={j} type="button" disabled={a !== undefined} onClick={() => setAns({ ...ans, [i]: j })}
+                <button key={j} type="button" disabled={a !== undefined} onClick={() => pick(i, j)}
                   className={a === undefined ? '' : j === q.answer ? s.right : j === a ? s.wrong : ''}>{o}</button>
               ))}
             </div>
@@ -66,6 +72,7 @@ export default function TopicView({ slug }) {
         <h1 className={s.title}>{t.title}</h1>
         <p className={s.lede}>{t.summary}</p>
         <LevelToggle level={level} setLevel={setLevel} />
+        <div style={{ marginTop: 14 }}><SaveToNotes key={`${slug}:${level}`} source={`atlas:${slug}:${level}`} className={s.smearBtn} /></div>
       </div>
 
       <div className={s.wrap}>
@@ -147,7 +154,7 @@ export default function TopicView({ slug }) {
 
         <section id="check" className={`${s.glass} ${s.layer}`}>
           <div className={s.layerHead}><span className={s.layerNum}>✓</span><div><h2>Quick check</h2><span>Test your mental model</span></div></div>
-          <Quiz key={slug} items={t.quiz} />
+          <Quiz key={slug} slug={slug} items={t.quiz} />
         </section>
 
         <section className={`${s.glass} ${s.layer}`}>

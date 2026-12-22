@@ -97,6 +97,8 @@ export const config = {
     '/passport/:path*',
     '/atlas/:path*',
     '/sim/:path*',
+    '/study/:path*',
+    '/api/study/:path*',
     '/api/classroom/:path*',
     '/api/live/:path*',
     '/admin/:path*',
