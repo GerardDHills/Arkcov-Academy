@@ -191,8 +191,8 @@
 .links .dropdown a, .links .dropdown button { color: var(--text-body); border-radius: 6px; }
 .links .dropdown a:hover, .links .dropdown button:hover { color: var(--navy); background: var(--cream); }
 
-/* Tablets and small laptops: the signed-in menu has ten places to go */
-@media (min-width: 769px) and (max-width: 1120px) {
+/* Tablets and small laptops: the signed-in menu has eleven places to go */
+@media (min-width: 769px) and (max-width: 1260px) {
   .nav { padding-left: 1rem; padding-right: 1rem; }
   .links { gap: 0; }
   .links a, .links button { font-size: clamp(0.78rem, 1.35vw, 0.9rem); padding-left: clamp(0.28rem, 0.75vw, 0.62rem); padding-right: clamp(0.28rem, 0.75vw, 0.62rem); }

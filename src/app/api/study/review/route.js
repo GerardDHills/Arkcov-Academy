@@ -16,7 +16,7 @@ export async function GET(req) {
   return json({ queue, counts });
 }
 
-const oneCard = async (userId, id) => (await sql`SELECT c.*, n.title AS note_title, n.topic FROM study_cards c JOIN study_notes n ON n.id = c.note_id
+const oneCard = async (userId, id) => (await sql`SELECT c.*, n.title AS note_title, n.topic, n.area FROM study_cards c JOIN study_notes n ON n.id = c.note_id
   WHERE c.id = ${Number(id) || 0} AND c.user_id = ${userId}`)[0];
 
 function present(card, model, now) {

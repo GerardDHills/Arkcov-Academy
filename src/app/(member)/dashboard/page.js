@@ -94,6 +94,7 @@ export default function DashboardPage() {
           {[
             { href: '/courses', icon: 'cap', label: 'Your Courses', desc: 'Junior and Senior Cadet Programs, unit by unit' },
             { href: '/classroom', icon: 'door', label: 'Virtual Classrooms', desc: 'Every building and room on campus' },
+            { href: '/journal', icon: 'journal', label: 'Journal', desc: 'Class notes, files and your Healer’s Journal' },
             { href: '/study', icon: 'pen', label: 'Study Hall', desc: 'Notes that turn into flashcards, timed to what you need' },
             { href: '/cases', icon: 'stethoscope', label: 'Case Library', desc: 'Solve patient cases, from clinic to emergency' },
             { href: '/atlas', icon: 'heart', label: 'Body Atlas', desc: 'Anatomy to bedside, all connected' },

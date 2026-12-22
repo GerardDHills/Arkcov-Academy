@@ -3,7 +3,7 @@
 export async function api(path, { method = 'GET', body, keepalive } = {}) {
   let r;
   try {
-    r = await fetch(`/api/study/${path}`, { method, keepalive, ...(body ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}) });
+    r = await fetch(path.startsWith('/') ? path : `/api/study/${path}`, { method, keepalive, ...(body ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}) });
   } catch {
     const e = new Error('You seem to be offline. Your work is kept here and will save when you reconnect.'); e.offline = true; throw e;
   }

@@ -33,11 +33,38 @@ export const TOPICS = [
 ];
 
 export const TOPIC_IDS = TOPICS.map((t) => t.id);
-export const isTopic = (t) => TOPIC_IDS.includes(t);
+// School subjects, for class notes in the Journal. Study Hall's own notes stay medical.
+export const SUBJECTS = [
+  T('Biology', 'School subjects', 'biology bio cell cells photosynthesis ecosystem evolution mitosis meiosis organism dna ecology species'),
+  T('Chemistry', 'School subjects', 'chemistry chem atom atoms molecule periodic reaction stoichiometry mole acid base ionic covalent electron'),
+  T('Physics', 'School subjects', 'physics force velocity acceleration newton momentum energy circuit wave waves gravity friction'),
+  T('Anatomy Class', 'School subjects', 'anatomy physiology skeletal muscular'),
+  T('Health Science', 'School subjects', 'health nutrition wellness cna emt cpr medical terminology'),
+  T('Earth & Environment', 'School subjects', 'earth geology climate environmental environment plate tectonics weather rock ocean apes'),
+  T('Math', 'School subjects', 'math algebra geometry calculus trigonometry statistics equation function functions slope derivative precalculus precalc'),
+  T('Computer Science', 'School subjects', 'computer programming code coding python java algorithm'),
+  T('English', 'School subjects', 'english literature essay novel poem poetry grammar theme shakespeare rhetoric writing'),
+  T('History & Social Studies', 'School subjects', 'history war revolution government civics economics president empire constitution geography psychology sociology'),
+  T('World Languages', 'School subjects', 'spanish french latin german mandarin chinese arabic asl vocabulary verb verbs conjugation'),
+  T('Other Class', 'School subjects', ''),
+];
+export const SUBJECT_IDS = SUBJECTS.map((t) => t.id);
+export const isMedical = (t) => TOPIC_IDS.includes(t);
+export const isTopic = (t) => isMedical(t) || SUBJECT_IDS.includes(t);
+// What a note in each area may be filed under.
+export const allowedIn = (area, t) => (area === 'journal' ? isTopic(t) : isMedical(t));
 
 const INDEX = new Map();
 TOPICS.forEach((t) => t.words.split(' ').forEach((w) => { if (!INDEX.has(w)) INDEX.set(w, []); INDEX.get(w).push(t.id); }));
 const words = (s) => String(s || '').toLowerCase().match(/[a-z][a-z0-9-]*/g) || [];
+
+// Best-guess school subject from a class, file or note name. Never null: class notes
+// always make cards, so an unrecognized one is filed under Other Class.
+export function detectSubject(title, text = '') {
+  const t = words(title); const x = words(text).slice(0, 1500);
+  const best = SUBJECTS.map((u) => { const w = new Set(u.words.split(' ')); return [u.id, t.filter((k) => w.has(k)).length * 5 + Math.min(4, x.filter((k) => w.has(k)).length)]; }).sort((a, b) => b[1] - a[1])[0];
+  return best[1] >= 3 ? best[0] : 'Other Class';
+}
 
 // Best-guess topic from a note's title and text. The title counts three times as
 // much. Returns null when nothing medical is recognized (the student then picks).

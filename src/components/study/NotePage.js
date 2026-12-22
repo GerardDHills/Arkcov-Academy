@@ -6,12 +6,12 @@ import { useRouter } from 'next/navigation';
 import Icon from '@/components/Icon';
 import { extractCards } from '@/lib/study/cards';
 import { parseMarkdown, toMarkdown, reconcile, block } from '@/lib/study/outline';
-import { TOPICS } from '@/lib/study/topics';
+import { TOPICS, SUBJECTS } from '@/lib/study/topics';
 import Editor from './Editor';
 import Inline from './Inline';
 import Dialog from './Dialog';
 import useOutline from './useOutline';
-import { useStudy } from './Shell';
+import { useStudy, hrefFor } from './Shell';
 import { api, pending } from './api';
 import s from './study.module.css';
 
@@ -51,7 +51,8 @@ function Suggest({ noteId, onAdd, onClose }) {
 }
 
 export default function NotePage({ id }) {
-  const { titles, openLink, refresh, ai, guide, notes } = useStudy();
+  const { titles, openLink, refresh, ai, guide, notes, area, base } = useStudy();
+  const journal = area === 'journal';
   const router = useRouter();
   const [meta, setMeta] = useState(null);
   const [status, setStatus] = useState({});
@@ -103,6 +104,7 @@ export default function NotePage({ id }) {
     try {
       await pending.get(id);
       const d = await api(`notes/${id}`);
+      if (d.note.area !== area) { router.replace(`${hrefFor({ id, kind: 'note' }, d.note.area)}${window.location.hash}`); return null; }
       rev.current = d.note.rev; dirty.current = false; halted.current = false; setConflict(false); setSave('saved');
       const { blocks, ...m } = d.note;
       setMeta(m); setLinks(d.links); setStatus(Object.fromEntries(d.cards.map((c) => [c.key, c])));
@@ -149,7 +151,7 @@ export default function NotePage({ id }) {
   const counts = useMemo(() => cards.reduce((m, c) => ({ ...m, [c.block]: (m[c.block] || 0) + 1 }), {}), [cards]);
   const wordless = blocks.every((b) => !b.x.trim());
 
-  if (err && !meta) return <div className={s.page}><p className={s.error} role="alert">{err}</p><Link href="/study" className="btn btn-outline btn-sm">Back to Study Hall</Link></div>;
+  if (err && !meta) return <div className={s.page}><p className={s.error} role="alert">{err}</p><Link href={base} className="btn btn-outline btn-sm">Go back</Link></div>;
   if (!meta) return <div className={s.page}><p className={s.muted}>Opening your note…</p></div>;
 
   const toggleMd = () => {
@@ -176,10 +178,10 @@ export default function NotePage({ id }) {
         )}
         {err && <p className={s.error} role="alert">{err}</p>}
         <div className={s.noteTop}>
-          <label htmlFor="st-topic" className="sr-only">Medical topic</label>
+          <label htmlFor="st-topic" className="sr-only">{journal ? 'Subject' : 'Medical topic'}</label>
           <select id="st-topic" value={meta.topic || ''} onChange={(e) => put({ topic: e.target.value || null })} className={meta.topic ? '' : s.needTopic}>
-            <option value="">Choose a medical topic</option>
-            {['Body systems', 'Foundations'].map((g) => <optgroup key={g} label={g}>{TOPICS.filter((t) => t.group === g).map((t) => <option key={t.id}>{t.id}</option>)}</optgroup>)}
+            {!journal && <option value="">Choose a medical topic</option>}
+            {[...(journal ? ['School subjects'] : []), 'Body systems', 'Foundations'].map((g) => <optgroup key={g} label={g}>{[...SUBJECTS, ...TOPICS].filter((t) => t.group === g).map((t) => <option key={t.id}>{t.id}</option>)}</optgroup>)}
           </select>
           {folder && <span className={s.crumb}><Icon name="folder" size={13} /> {folder.title}</span>}
           <span className={s.saveState} role="status">{{ saved: 'Saved', saving: 'Saving…', offline: 'Offline. Will save when you reconnect.', retry: 'Not saved yet. Trying again…', stopped: 'Saving paused' }[save]}</span>
@@ -189,15 +191,15 @@ export default function NotePage({ id }) {
             <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14" /></svg></button>
           <button type="button" className={s.cardsBtn} onClick={() => setPanel(!panel)}><Icon name="quiz" size={16} /> {cards.length}</button>
         </div>
-        {!meta.topic && !wordless && <p className={s.warn}>Study Hall is for medicine. Choose the medical topic this note belongs to and its cards will turn on.</p>}
+        {!journal && !meta.topic && !wordless && <p className={s.warn}>Study Hall is for medicine. Choose the medical topic this note belongs to and its cards will turn on.</p>}
         <input key={meta.title} className={s.title} defaultValue={meta.title === 'Untitled' ? '' : meta.title} placeholder="Untitled" aria-label="Title" maxLength={200}
           onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); outline.ops.current.setFocus(blocks[0].id, 0); } }}
           onBlur={(e) => { const v = e.target.value.trim(); if (v && v !== meta.title) put({ title: v }); }} />
         {md === null ? <Editor outline={outline} cardCounts={meta.topic ? counts : {}} titles={titles} onWiki={openLink} flash={flash} />
           : <textarea className={s.source} value={md} onChange={(e) => setMd(e.target.value)} onBlur={() => {}} aria-label="Note as Markdown" spellCheck />}
         {md !== null && <button type="button" className="btn btn-navy btn-sm" onClick={toggleMd}>Done editing Markdown</button>}
-        {links.length > 0 && <section className={s.links}><h2>Linked from</h2>{links.map((l) => <Link key={l.id} href={`/study/notes/${l.id}`}>{l.title}</Link>)}</section>}
-        <p className={s.privacy}>Only you can see your notes. Never write a real patient’s name or details.</p>
+        {links.length > 0 && <section className={s.links}><h2>Linked from</h2>{links.map((l) => <Link key={l.id} href={hrefFor({ ...l, kind: 'note' })}>{l.title}</Link>)}</section>}
+        <p className={s.privacy}>{journal ? 'Only you can see your notes.' : 'Only you can see your notes. Never write a real patient’s name or details.'}</p>
       </article>
 
       <aside className={`${s.panel} ${panel ? s.panelOpen : ''}`} aria-label="Flashcards from this note">
@@ -205,7 +207,7 @@ export default function NotePage({ id }) {
         <button type="button" className="btn btn-crimson btn-sm btn-full" disabled={!cards.length || !meta.topic} onClick={async () => { await flush(); router.push(`/study/review?note=${id}&all=1`); }}>Practice this note</button>
         <label className={s.switch}><input type="checkbox" checked={meta.auto} onChange={(e) => put({ auto: e.target.checked })} /><span>Make cards from my outline automatically</span></label>
         {ai && <button type="button" className={s.aiBtn} onClick={async () => { await flush(); setSuggest(true); }}><Icon name="sparkle" size={16} /> Suggest more cards with AI</button>}
-        {cards.length === 0 && <div className={s.muted}><p>Write “Ferritin: stored iron” or put bullets under a heading like Treatment, and cards appear here.</p><button type="button" className={s.textBtn} onClick={guide}>See all the ways to make cards</button></div>}
+        {cards.length === 0 && <div className={s.muted}><p>{journal ? 'Write “Osmosis: water moving across a membrane” or put bullets under a question, and cards appear here. They join your reviews in Study Hall.' : 'Write “Ferritin: stored iron” or put bullets under a heading like Treatment, and cards appear here.'}</p><button type="button" className={s.textBtn} onClick={guide}>See all the ways to make cards</button></div>}
         <ul className={s.cards}>
           {cards.slice(0, 200).map((c) => {
             const st = status[c.key];
