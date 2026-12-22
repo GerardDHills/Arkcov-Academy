@@ -28,6 +28,10 @@ Use this to find any file instantly.
 | `/explore` | `src/app/(member)/explore/page.js` | Browse all content (Netflix-style) | Logged in |
 | `/explore?type=movie` | Same file, filtered | Filter by content type | Logged in |
 | `/course/[id]` | `src/app/(member)/course/[id]/page.js` | Course viewer with video + progress tracking | Logged in |
+| `/study` | `src/app/(rooms)/study/page.js` → `src/components/study/Today.js` | Study Hall: cards ready, topics to study first, logged scores, goals | Logged in |
+| `/study/notes/[id]` | `src/components/study/NotePage.js`, `Editor.js`, `useOutline.js` | Outline editor with live flashcards | Logged in |
+| `/study/review` | `src/components/study/Review.js` | Spaced repetition session (`?topic=`, `?note=`, `?all=1`) | Logged in |
+| `/study/checkup` | `src/components/study/Checkup.js` | 10 questions that lean toward weak topics | Logged in |
 | `/admin` | `src/app/(admin)/admin/page.js` | Admin dashboard — action cards + stats | Admin only |
 | `/admin/content` | `src/app/(admin)/admin/content/page.js` | Content manager — CRUD for all content | Admin only |
 | `/admin/users` | `src/app/(admin)/admin/users/page.js` | User list with role badges + stats | Admin only |
@@ -48,6 +52,20 @@ Use this to find any file instantly.
 | Method | URL | File | What it does |
 |--------|-----|------|-------------|
 | GET | `/api/guide/voice/[guide]/[key]` | `src/app/api/guide/voice/[guide]/[key]/route.js` | Speaks one walkthrough script line in the guide's ElevenLabs voice; generated once, cached in Vercel Blob, then redirected to |
+
+### Study Hall
+All under `/api/study/*` (`src/app/api/study/`): `notes`, `notes/[id]`, `review`, `cards`, `checkup`, `missed`, `evidence`, `settings`, `suggest`, `search`, `academy`, `today`. Tables are created on first use.
+
+| File | What it does |
+|------|-------------|
+| `src/lib/study/cards.js` | Outline text to flashcards (used by the browser and the server) |
+| `src/lib/study/mastery.js` | How scores become topic mastery and how often cards return. Weights are at the top |
+| `src/lib/study/schedule.js` | FSRS spaced repetition (`ts-fsrs`) |
+| `src/lib/study/topics.js` | The medical topics; body systems match the Case Library |
+| `src/lib/study/service.js` | Tables, queue, and evidence from cases, daily questions, lessons and simulations |
+| `tools/check-study.mjs` | Tests: `NODE_NO_WARNINGS=1 node --import ./tools/ext-loader.mjs tools/check-study.mjs` |
+
+AI card suggestions use `ANTHROPIC_API_KEY` (already used by the Simulation Center), for paid members and faculty, 10 a day. Optional: `STUDY_CARD_MODEL`.
 
 ### Content
 | Method | URL | File | What it does |

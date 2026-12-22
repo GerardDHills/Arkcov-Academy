@@ -10,6 +10,7 @@ import { programBySlug, unitBySlug, activityKey, ACTIVITY } from '@/lib/curricul
 import { ROOMS } from '@/lib/rooms';
 import { LESSON_FIGURES } from '@/lib/diagrams';
 import Figure from '@/components/diagrams/Figure';
+import SaveToNotes from '@/components/study/SaveToNotes';
 import r from '@/components/classroom/room.module.css';
 import s from '@/components/courses/courses.module.css';
 
@@ -105,6 +106,13 @@ export default function SessionPage({ params }) {
               <span className={s.label}>By the end, you can</span>
               <ul>{se.objectives.map((x) => <li key={x}>{x}</li>)}</ul>
             </section>
+            {se.activities.some((a) => a.points) && (
+              <section className={`${s.panel} ${s.box}`}>
+                <span className={s.label}>Study this session</span>
+                <span style={{ fontSize: 14.5 }}>Copy the lesson into Study Hall as an outline you can edit and turn into flashcards.</span>
+                <div><SaveToNotes source={`course:${p.slug}/${u.slug}/${se.slug}`} className={`${r.btnGhost} ${r.small}`} /></div>
+              </section>
+            )}
             <section className={`${s.panel} ${s.box}`}>
               <span className={s.label}>Where we meet</span>
               <span style={{ fontSize: 14.5 }}>{roomName(se.room)}{se.mode === 'Saturday' ? ', live on Saturday' : ''}</span>
