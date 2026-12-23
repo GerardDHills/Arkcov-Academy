@@ -106,6 +106,9 @@ export default function Passport({ searchParams }) {
                 <section className={r.glass}>
                   <div className={r.panelHead}><h2>Healer’s Journal</h2><Icon name="pen" size={18} /></div>
                   {d.journal.length === 0 ? <p className={s.empty}>Reflections you write at the end of lessons are kept here.</p> : (
+                    <Link href="/journal/healers" style={{ display: 'inline-block', margin: '10px 22px 0', fontWeight: 700, textDecoration: 'underline', textUnderlineOffset: 3 }}>Open the full Healer’s Journal</Link>
+                  )}
+                  {d.journal.length > 0 && (
                     <div className={s.journal}>
                       {d.journal.slice(0, 20).map((j, i) => (
                         <article key={i}><small>{j.title} · {day(j.at)}</small><p>{j.text}</p></article>

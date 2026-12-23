@@ -1,0 +1,41 @@
+/* Journal pages. The sidebar, paper and editor come from Study Hall's styles. */
+.top { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px 32px; flex-wrap: wrap; }
+.top h1, .healersPage h1 { font-size: clamp(2.2rem, 4.4vw, 3.1rem); }
+.top p { max-width: 54ch; margin-top: 8px; color: var(--text-body); font-size: 1.06rem; }
+.classes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 18px; margin-top: 26px; align-items: start; }
+.cls { background: var(--warm-white); border: 1px solid var(--warm-gray); border-top: 4px solid var(--navy); border-radius: 4px 4px 12px 12px; padding: 16px 18px 12px; }
+.over { border-color: var(--gold); background: #FFF9EA; }
+.cls header { display: flex; justify-content: space-between; gap: 10px; }
+.cls h2 { font-size: 1.55rem; overflow-wrap: anywhere; } .cls header p { color: var(--text-muted); font-size: 14px; min-height: 1.6em; }
+.more { border: 0; background: none; color: var(--text-muted); cursor: pointer; font-size: 11px; letter-spacing: 1px; height: 32px; padding: 0 6px; }
+.cls ul { list-style: none; margin-top: 6px; }
+.cls li a { display: flex; align-items: center; gap: 10px; padding: 8px 6px; margin: 0 -6px; border-radius: 7px; } .cls li a:hover { background: var(--cream-dark); }
+.cls li svg { flex: none; color: var(--gold-dark); } .cls li span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--navy); font-weight: 600; } .cls li small { color: var(--text-muted); font-size: 13px; }
+.none { color: var(--text-muted); font-size: 15px; padding: 8px 0; }
+.cls footer { display: flex; gap: 18px; margin-top: 8px; }
+.healers { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-top: 34px; background: var(--navy); color: rgba(246, 238, 223, .84); border-radius: 14px; padding: 26px 30px; }
+.healers h2 { color: var(--gold-light); font-size: 1.8rem; } .healers blockquote { font-family: var(--font-display); font-size: 1.35rem; line-height: 1.4; color: #FBF3DF; margin: 8px 0; max-width: 56ch; } .healers p { max-width: 58ch; } .healers > span { flex: none; display: inline-flex; gap: 8px; align-items: center; font-weight: 800; color: var(--gold-light); }
+
+/* Healer's Journal */
+.filters { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin: 18px 0 8px; } .filters input, .filters select { font: inherit; font-size: 15px; padding: 8px 12px; border: 1px solid var(--warm-gray-dark); border-radius: 8px; background: #fff; color: var(--text-dark); } .filters input { flex: 1; min-width: 200px; } .filters select { max-width: 280px; }
+.entry { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; padding: 28px 0; border-top: 1px solid var(--warm-gray-dark); }
+.entry time { font-size: 14px; color: var(--text-muted); font-weight: 700; } .entry h2 { font-size: 1.32rem; line-height: 1.2; margin: 3px 0 5px; } .entry h2 a:hover { text-decoration: underline; text-underline-offset: 4px; } .entry header p { font-size: 14px; color: var(--text-muted); line-height: 1.45; }
+.prompt { color: var(--text-muted); font-size: 15px; margin-bottom: 8px; max-width: 64ch; } .body { font-family: var(--font-display); font-weight: 500; font-size: 1.4rem; line-height: 1.5; color: var(--text-dark); white-space: pre-wrap; overflow-wrap: anywhere; max-width: 58ch; margin-bottom: 8px; }
+.later { background: #FBF0D6; border-radius: 8px; padding: 12px 16px; margin: 10px 0; max-width: 62ch; } .later b { font-size: 14px; color: #6A4A12; } .later p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.laterEdit { display: block; max-width: 62ch; } .laterEdit label { font-weight: 700; color: var(--navy); } .laterEdit textarea { display: block; width: 100%; font: inherit; padding: 10px 12px; border: 1px solid var(--warm-gray-dark); border-radius: 8px; margin: 6px 0 10px; background: #fff; } .laterEdit button { margin-right: 12px; }
+
+/* Files */
+.filePaper > * { max-width: 1000px; }
+.fileTop { display: flex; justify-content: space-between; gap: 12px 24px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 14px; } .fileTop h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); overflow-wrap: anywhere; } .fileTop p { color: var(--text-muted); font-size: 15px; } .fileActs { display: flex; gap: 4px; align-items: center; } .fileActs > div { margin: 0 6px 0 0; }
+.viewer { display: block; width: 100%; height: calc(100vh - var(--nav-h) - 120px); min-height: 460px; border: 1px solid var(--warm-gray-dark); border-radius: 8px; background: #fff; }
+.phoneHint { display: none; font-size: 15px; margin-bottom: 12px; } .phoneHint a { color: #234BA8; font-weight: 700; text-decoration: underline; }
+.slides { list-style: none; display: grid; gap: 14px; } .slides li { background: #fff; border: 1px solid var(--warm-gray); border-radius: 10px; padding: 16px 22px 20px; } .slides small { color: var(--text-muted); font-size: 13px; } .slides small::first-letter { text-transform: uppercase; } .slides h2 { font-size: 1.5rem; margin: 2px 0 8px; } .line { position: relative; line-height: 1.55; margin-top: 4px; } .pdfText { white-space: pre-wrap; overflow-wrap: anywhere; } .speaker { border-top: 1px solid var(--warm-gray); margin-top: 12px; padding-top: 10px; color: var(--text-muted); font-size: 15px; }
+.linked { margin-bottom: 14px; } .linked h3 { font-size: 15px; } .linked a { display: block; color: #234BA8; font-weight: 700; padding: 3px 0; font-size: 15px; }
+.range { display: flex; gap: 10px; align-items: center; } .range input { width: 90px !important; } .range span { margin: 0; }
+.editCards li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; } .editCards li > span { flex: 1; min-width: 0; } .editCards textarea { display: block; width: 100%; border: 1px solid transparent; background: none; font: inherit; line-height: 1.45; padding: 2px 6px; border-radius: 6px; resize: vertical; field-sizing: content; color: var(--text-body); } .editCards textarea:first-child { font-weight: 700; color: var(--navy); } .editCards textarea:hover, .editCards textarea:focus { border-color: var(--warm-gray-dark); background: #fff; } .editCards small { flex: none; color: var(--text-muted); font-size: 13px; padding-top: 4px; } .off { opacity: .45; }
+
+/* Writing box inside a course activity (dark room styling) */
+.box { margin: 14px 0; padding: 14px 16px; border-radius: 12px; background: #FBF7EF; color: var(--text-dark); } .box label { display: flex; gap: 7px; align-items: center; font-weight: 800; color: var(--navy); margin-bottom: 8px; } .box textarea { display: block; width: 100%; font: inherit; line-height: 1.55; padding: 10px 12px; border: 1px solid var(--warm-gray-dark); border-radius: 8px; background: #fff; color: var(--text-dark); resize: vertical; } .box > div { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 10px; } .box span { font-size: 14.5px; color: var(--text-muted); } .box a { color: var(--crimson); font-weight: 700; text-decoration: underline; }
+
+@media (max-width: 860px) { .entry { grid-template-columns: 1fr; gap: 12px; } .healers { flex-direction: column; align-items: flex-start; padding: 22px 20px; } .phoneHint { display: block; } .viewer { height: 60vh; } }
+@media print { .filters, .healersPage button, .laterEdit { display: none !important; } .entry { break-inside: avoid; } }

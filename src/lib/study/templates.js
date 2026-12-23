@@ -13,3 +13,17 @@ export const TEMPLATES = [
   { id: 'microbe', name: 'Germ', icon: 'shield', note: 'Spread, signs and treatment', title: 'New organism',
     md: '- Classification: \n- Transmission: \n## Virulence factors\n- \n## Clinical features\n- \n## Treatment\n- \n## Prevention\n- ' },
 ];
+
+// Templates for class notes in the Journal.
+export const CLASS_TEMPLATES = [
+  { id: 'blank', name: 'Blank page', icon: 'pen', note: 'Start from scratch', md: '- ' },
+  { id: 'class', name: 'Class notes', icon: 'journal', note: 'Main ideas, terms and questions', title: 'Class notes',
+    md: '## Main ideas\n- \n## Key terms\n- \n## Questions to ask\n- \n## Summary\n- ' },
+  { id: 'reading', name: 'Reading', icon: 'book', note: 'Chapters, articles and books', title: 'Reading notes',
+    md: '## What it says\n- \n## Key terms\n- \n## Evidence\n- \n## What I think\n- ' },
+  { id: 'labwork', name: 'Lab', icon: 'flask', note: 'Question to conclusion', title: 'Lab',
+    md: '## Question\n- \n## Hypothesis\n- \n## Materials\n- \n## Procedure\n- \n## Data\n- \n## Conclusion\n- ' },
+  { id: 'vocab', name: 'Vocabulary', icon: 'quiz', note: 'Each line becomes a card', title: 'Vocabulary', md: '- ' },
+  { id: 'guide', name: 'Test prep', icon: 'award', note: 'What to know before a test', title: 'Study guide',
+    md: '## What the test covers\n- \n## Must know\n- \n## Still confusing\n- ' },
+];

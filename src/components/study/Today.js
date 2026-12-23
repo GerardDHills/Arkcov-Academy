@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import Icon from '@/components/Icon';
-import { TOPICS } from '@/lib/study/topics';
+import { TOPICS, SUBJECTS } from '@/lib/study/topics';
 import Dialog from './Dialog';
 import { useStudy } from './Shell';
 import { api } from './api';
@@ -11,7 +11,7 @@ import s from './study.module.css';
 
 function TopicChecks({ value, set }) {
   return (
-    <div className={s.checks}>{TOPICS.filter((t) => t.id !== 'Child Protection').map((t) => (
+    <div className={s.checks}>{[...SUBJECTS, ...TOPICS.filter((t) => t.id !== 'Child Protection')].map((t) => (
       <label key={t.id}><input type="checkbox" checked={value.includes(t.id)} onChange={() => set(value.includes(t.id) ? value.filter((x) => x !== t.id) : [...value, t.id])} /> {t.id}</label>
     ))}</div>
   );

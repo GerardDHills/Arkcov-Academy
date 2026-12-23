@@ -1,5 +1,6 @@
 import { sql } from '@/lib/db';
 import { getViewer, stepsFor, progressSummary } from '@/lib/classroom';
+import { captureReflections } from '@/lib/journal/healers';
 import { json, fail, publicStep, gradeQuiz, gradeQuestions, maybeCertify } from '@/lib/classroomApi';
 
 export const dynamic = 'force-dynamic';
@@ -73,7 +74,10 @@ export async function POST(request, { params }) {
   }
   const sessionId = body.sessionId ? Number(body.sessionId) : null;
 
-  // Keep the best score across attempts.
+  // Keep the best score across attempts. Reflections are copied to the Healer's
+  // Journal before and after, so redoing a lesson never erases what was written.
+  const keep = () => captureReflections(me.id, step.id).catch((e) => console.error('Healer’s Journal:', e.message));
+  await keep();
   await sql`INSERT INTO step_progress (user_id, step_id, completed, score, attempts, data, session_id, updated_at)
     VALUES (${me.id}, ${step.id}, true, ${score}, 1, ${JSON.stringify(data)}::jsonb, ${sessionId}, NOW())
     ON CONFLICT (user_id, step_id) DO UPDATE SET
@@ -86,6 +90,7 @@ export async function POST(request, { params }) {
       session_id = COALESCE(EXCLUDED.session_id, step_progress.session_id),
       updated_at = NOW()`;
 
+  await keep();
   const certificate = await maybeCertify(me.id, program);
   const summary = await progressSummary(me.id, program.id);
   return json({

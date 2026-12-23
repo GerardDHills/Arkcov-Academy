@@ -99,6 +99,8 @@ export const config = {
     '/sim/:path*',
     '/study/:path*',
     '/api/study/:path*',
+    '/journal/:path*',
+    '/api/journal/:path*',
     '/api/classroom/:path*',
     '/api/live/:path*',
     '/admin/:path*',

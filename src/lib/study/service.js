@@ -8,7 +8,7 @@ import { questionById } from '@/lib/questions';
 import { dayKey } from '@/lib/today';
 import { extractCards } from './cards';
 import { plain } from './outline';
-import { detectTopic, isTopic, ROOM_TOPIC } from './topics';
+import { detectTopic, detectSubject, allowedIn, isTopic, ROOM_TOPIC } from './topics';
 import {
   masteryByTopic, targetRetention, weakConcepts, touchesConcept, examPressure, RATING_VALUE, PRIOR,
 } from './mastery';
@@ -34,6 +34,19 @@ export async function ensureStudyTables() {
     trashed_at TIMESTAMPTZ,
     created_at TIMESTAMPTZ DEFAULT NOW(),
     updated_at TIMESTAMPTZ DEFAULT NOW()
+  )`;
+  // 'study' notes live in Study Hall, 'journal' notes and files in the Journal. Cards from both are reviewed together.
+  await sql`ALTER TABLE study_notes ADD COLUMN IF NOT EXISTS area VARCHAR(10) NOT NULL DEFAULT 'study'`;
+  await sql`CREATE TABLE IF NOT EXISTS study_files (
+    note_id INTEGER PRIMARY KEY REFERENCES study_notes(id) ON DELETE CASCADE,
+    url TEXT NOT NULL,
+    secret VARCHAR(80) NOT NULL,
+    name VARCHAR(255) NOT NULL,
+    type VARCHAR(8) NOT NULL,
+    size INTEGER NOT NULL,
+    pages JSONB NOT NULL DEFAULT '[]'::jsonb,
+    scanned BOOLEAN NOT NULL DEFAULT false,
+    created_at TIMESTAMPTZ DEFAULT NOW()
   )`;
   await sql`CREATE INDEX IF NOT EXISTS study_notes_user ON study_notes (user_id, updated_at DESC)`;
   await sql`CREATE TABLE IF NOT EXISTS study_cards (
@@ -108,13 +121,17 @@ export async function getSettings(userId) {
   return s || { new_per_day: 15, exam_name: null, exam_date: null, exam_topics: [] };
 }
 
-export const topicFor = (note) => (isTopic(note.topic) ? note.topic : detectTopic(note.title, (note.blocks || []).map((b) => plain(b.x)).join(' ')));
+export const topicFor = (note) => {
+  if (allowedIn(note.area, note.topic)) return note.topic;
+  const text = (note.blocks || []).map((b) => plain(b.x)).join(' ');
+  return note.area === 'journal' ? detectSubject(note.title, text) : detectTopic(note.title, text);
+};
 
 // Make the stored cards match the note. A card keeps its history as long as its
 // line exists, and gets it back if a deleted line is restored. A note without a
 // medical topic keeps its text, but its cards stay off.
 export async function syncCards(note) {
-  const on = isTopic(note.topic) && !note.trashed_at && note.kind === 'note';
+  const on = allowedIn(note.area, note.topic) && !note.trashed_at && note.kind === 'note';
   const cards = on ? extractCards(note.blocks, { title: note.title, auto: note.auto_cards }) : [];
   const rows = cards.map(({ key, ...data }, pos) => ({ key, data, pos }));
   await sql`WITH incoming AS (
@@ -183,9 +200,9 @@ export const cardText = (d) => [d.front, d.back, ...(d.items || []), ...(d.path 
 
 export async function loadCards(userId, noteId = null) {
   return noteId
-    ? sql`SELECT c.id, c.key, c.data, c.pos, c.fsrs, c.reps, c.suspended, c.note_id, n.title AS note_title, n.topic FROM study_cards c JOIN study_notes n ON n.id = c.note_id
+    ? sql`SELECT c.id, c.key, c.data, c.pos, c.fsrs, c.reps, c.suspended, c.note_id, n.title AS note_title, n.topic, n.area FROM study_cards c JOIN study_notes n ON n.id = c.note_id
         WHERE c.user_id = ${userId} AND c.note_id = ${noteId} AND c.active ORDER BY c.pos`
-    : sql`SELECT c.id, c.key, c.data, c.pos, c.fsrs, c.reps, c.suspended, c.note_id, n.title AS note_title, n.topic FROM study_cards c JOIN study_notes n ON n.id = c.note_id
+    : sql`SELECT c.id, c.key, c.data, c.pos, c.fsrs, c.reps, c.suspended, c.note_id, n.title AS note_title, n.topic, n.area FROM study_cards c JOIN study_notes n ON n.id = c.note_id
         WHERE c.user_id = ${userId} AND c.active AND n.trashed_at IS NULL ORDER BY c.note_id, c.pos`;
 }
 
@@ -242,7 +259,7 @@ export function forReview(c, now = new Date()) {
   let why = null;
   if (c.fsrs && c.fsrs.state === 2 && c.recall > 0.9 && c.recall <= c.target) why = c.concept ? 'Back early: you recently missed a question on this' : `Back early: ${c.topic} needs more practice`;
   return {
-    id: c.id, noteId: c.note_id, note: c.note_title, topic: c.topic, reps: c.reps, isNew: !c.fsrs, why,
+    id: c.id, noteId: c.note_id, area: c.area, note: c.note_title, topic: c.topic, reps: c.reps, isNew: !c.fsrs, why,
     kind: c.data.kind, front: c.data.front, back: c.data.back, items: c.data.items || null, path: c.data.path || [], block: c.data.block,
     next: preview(c.fsrs, c.target, now),
   };

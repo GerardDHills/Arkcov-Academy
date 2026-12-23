@@ -10,6 +10,7 @@ import Icon from './Icon';
 const memberLinks = [
   { href: '/dashboard', label: 'Academy Home', icon: 'home' },
   { href: '/classroom', label: 'Virtual Classrooms', icon: 'door' },
+  { href: '/journal', label: 'Journal', icon: 'journal' },
   { href: '/study', label: 'Study Hall', icon: 'pen' },
   { href: '/cases', label: 'Case Library', icon: 'stethoscope' },
   { href: '/atlas', label: 'Body Atlas', icon: 'heart' },

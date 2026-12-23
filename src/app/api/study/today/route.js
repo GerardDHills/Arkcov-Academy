@@ -15,7 +15,7 @@ export async function GET() {
   const now = new Date();
   const [model, cards, streak, recent, cases, [done]] = await Promise.all([
     studentModel(me.id, now), loadCards(me.id), studyStreak(me.id),
-    sql`SELECT id, title, topic, updated_at FROM study_notes WHERE user_id = ${me.id} AND kind = 'note' AND trashed_at IS NULL ORDER BY updated_at DESC LIMIT 6`,
+    sql`SELECT id, title, topic, updated_at FROM study_notes WHERE user_id = ${me.id} AND kind = 'note' AND area = 'study' AND trashed_at IS NULL ORDER BY updated_at DESC LIMIT 6`,
     // One open case per topic the student hasn't finished, as a next step.
     sql`SELECT DISTINCT ON (s.data->>'system') s.data->>'system' AS topic, s.code, s.title FROM program_steps s
       LEFT JOIN step_progress sp ON sp.step_id = s.id AND sp.user_id = ${me.id}

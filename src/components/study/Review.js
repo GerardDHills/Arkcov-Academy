@@ -103,7 +103,7 @@ export default function Review({ topic, note, all }) {
         </div>
       )}
       <div className={s.reviewFoot}>
-        <Link href={`/study/notes/${card.noteId}#${card.block}`}><Icon name="journal" size={14} /> {card.note}</Link>
+        <Link href={`/${card.area === 'journal' ? 'journal' : 'study'}/notes/${card.noteId}#${card.block}`}><Icon name="journal" size={14} /> {card.note}</Link>
         <button type="button" className={s.textBtn} onClick={pause}>Pause this card</button>
         <span className={s.kbd}>Space to flip, 1 to 4 to rate</span>
       </div>

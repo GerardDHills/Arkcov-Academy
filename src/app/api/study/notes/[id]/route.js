@@ -1,12 +1,13 @@
 import { sql } from '@/lib/db';
 import { json, fail } from '@/lib/classroomApi';
 import { getStudent, ownNote, syncCards, topicFor, loadCards, studentModel, cardStatus } from '@/lib/study/service';
+import { removeFile } from '@/lib/journal/files';
 import { cleanBlocks } from '@/lib/study/outline';
-import { isTopic } from '@/lib/study/topics';
+import { allowedIn } from '@/lib/study/topics';
 
 export const dynamic = 'force-dynamic';
 
-const shape = (n) => ({ id: n.id, title: n.title, topic: n.topic, blocks: n.blocks, auto: n.auto_cards, favorite: n.favorite, parentId: n.parent_id, rev: n.rev, trashed: Boolean(n.trashed_at), source: n.source, updatedAt: n.updated_at });
+const shape = (n) => ({ id: n.id, area: n.area, title: n.title, topic: n.topic, blocks: n.blocks, auto: n.auto_cards, favorite: n.favorite, parentId: n.parent_id, rev: n.rev, trashed: Boolean(n.trashed_at), source: n.source, updatedAt: n.updated_at });
 
 export async function GET(_req, { params }) {
   const me = await getStudent();
@@ -17,7 +18,7 @@ export async function GET(_req, { params }) {
   const [cards, model, links] = await Promise.all([
     loadCards(me.id, note.id),
     studentModel(me.id),
-    sql`SELECT DISTINCT n.id, n.title FROM study_notes n, jsonb_array_elements(n.blocks) b
+    sql`SELECT DISTINCT n.id, n.title, n.area FROM study_notes n, jsonb_array_elements(n.blocks) b
       WHERE n.user_id = ${me.id} AND n.id <> ${note.id} AND n.trashed_at IS NULL AND b->>'x' ILIKE ${like} ORDER BY n.title LIMIT 50`,
   ]);
   return json({ note: shape(note), cards: cards.map((c) => cardStatus(c, model)), links });
@@ -36,13 +37,13 @@ export async function PUT(req, { params }) {
     if (Number(b.rev) !== old.rev) return json({ error: 'This note changed in another window.', conflict: true }, 409);
     n.blocks = cleanBlocks(b.blocks);
   }
-  if (b.topic !== undefined) n.topic = isTopic(b.topic) ? b.topic : null;
+  if (b.topic !== undefined) n.topic = allowedIn(old.area, b.topic) ? b.topic : null;
   if (typeof b.auto === 'boolean') n.auto_cards = b.auto;
   if (typeof b.favorite === 'boolean') n.favorite = b.favorite;
   if (typeof b.trashed === 'boolean') n.trashed_at = b.trashed ? new Date() : null;
   if (b.parentId !== undefined) {
     let p = b.parentId ? await ownNote(me.id, b.parentId) : null;
-    if (b.parentId && (!p || p.kind !== 'folder')) return fail('Pick a folder.');
+    if (b.parentId && (!p || p.kind !== 'folder' || p.area !== old.area)) return fail('Pick a folder.');
     n.parent_id = p?.id || null;
     // A folder can't be moved inside itself.
     for (let hops = 0; p && hops < 60; hops++) {
@@ -62,7 +63,7 @@ export async function PUT(req, { params }) {
     if (b.trashed) await sql`UPDATE study_notes SET parent_id = ${old.parent_id} WHERE parent_id = ${old.id} AND user_id = ${me.id}`;
   }
   // Renaming a note keeps the [[links]] that point to it working.
-  if (old.kind === 'note' && saved.title !== old.title && old.title !== 'Untitled') {
+  if (old.kind !== 'folder' && saved.title !== old.title && old.title !== 'Untitled') {
     const a = `[[${old.title}]]`;
     const others = await sql`SELECT * FROM study_notes WHERE user_id = ${me.id} AND id <> ${old.id} AND kind = 'note' AND strpos(blocks::text, ${JSON.stringify(a).slice(1, -1)}) > 0`;
     for (const o of others) {
@@ -85,6 +86,10 @@ export async function DELETE(_req, { params }) {
   const note = await ownNote(me.id, params.id);
   if (!note) return fail('This note could not be found.', 404);
   if (!note.trashed_at) return fail('Move the note to the trash first.');
+  if (note.kind === 'file') {
+    const [f] = await sql`SELECT url FROM study_files WHERE note_id = ${note.id}`;
+    try { if (f) await removeFile(f.url); } catch (e) { console.error('Journal file cleanup:', e.message); return fail('The file could not be deleted right now. Please try again.', 502); }
+  }
   await sql`DELETE FROM study_notes WHERE id = ${note.id}`;
   return json({ ok: true });
 }

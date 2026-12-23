@@ -28,6 +28,10 @@ Use this to find any file instantly.
 | `/explore` | `src/app/(member)/explore/page.js` | Browse all content (Netflix-style) | Logged in |
 | `/explore?type=movie` | Same file, filtered | Filter by content type | Logged in |
 | `/course/[id]` | `src/app/(member)/course/[id]/page.js` | Course viewer with video + progress tracking | Logged in |
+| `/journal` | `src/components/journal/Home.js` | Journal: classes, notes and files. Notes use the Study Hall editor (`study_notes.area = 'journal'`) | Logged in |
+| `/journal/notes/[id]` | `src/components/study/NotePage.js` | A class note | Logged in |
+| `/journal/files/[id]` | `src/components/journal/FilePage.js` | An uploaded PDF or PowerPoint, with AI flashcards | Logged in |
+| `/journal/healers` | `src/components/journal/Healers.js` | Healer's Journal: every reflection from lessons, cases and courses | Logged in |
 | `/study` | `src/app/(rooms)/study/page.js` → `src/components/study/Today.js` | Study Hall: cards ready, topics to study first, logged scores, goals | Logged in |
 | `/study/notes/[id]` | `src/components/study/NotePage.js`, `Editor.js`, `useOutline.js` | Outline editor with live flashcards | Logged in |
 | `/study/review` | `src/components/study/Review.js` | Spaced repetition session (`?topic=`, `?note=`, `?all=1`) | Logged in |
@@ -66,6 +70,15 @@ All under `/api/study/*` (`src/app/api/study/`): `notes`, `notes/[id]`, `review`
 | `tools/check-study.mjs` | Tests: `NODE_NO_WARNINGS=1 node --import ./tools/ext-loader.mjs tools/check-study.mjs` |
 
 AI card suggestions use `ANTHROPIC_API_KEY` (already used by the Simulation Center), for paid members and faculty, 10 a day. Optional: `STUDY_CARD_MODEL`.
+
+### Journal
+| URL | What it does |
+|-----|-------------|
+| `/api/journal/upload` | One-time token for a direct upload to Vercel Blob (`BLOB_READ_WRITE_TOKEN`) |
+| `/api/journal/files`, `/files/[id]`, `/files/[id]/cards` | Read an uploaded file, open it, suggest and save AI flashcards |
+| `/api/journal/healers` | Healer's Journal entries |
+
+Files are encrypted in the student's browser (`src/components/journal/upload.js`) because Blob addresses are public; keys stay in the `study_files` table. `src/lib/journal/files.js` reads PDF and .pptx text. AI card writing for notes and files lives in `src/lib/study/ai.js`.
 
 ### Content
 | Method | URL | File | What it does |

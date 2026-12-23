@@ -10,13 +10,14 @@ import { programBySlug, unitBySlug, activityKey, ACTIVITY } from '@/lib/curricul
 import { ROOMS } from '@/lib/rooms';
 import { LESSON_FIGURES } from '@/lib/diagrams';
 import Figure from '@/components/diagrams/Figure';
+import HealersBox, { useSessionEntries } from '@/components/journal/HealersBox';
 import SaveToNotes from '@/components/study/SaveToNotes';
 import r from '@/components/classroom/room.module.css';
 import s from '@/components/courses/courses.module.css';
 
 const roomName = (slug) => ROOMS.find((x) => x.slug === slug)?.room || slug;
 
-function Activity({ a, k, isDone, onToggle, open, setOpen }) {
+function Activity({ a, k, entries, isDone, onToggle, open, setOpen }) {
   const meta = ACTIVITY[a.kind] || { label: a.kind, icon: 'book' };
   const link = a.caseCode ? `/cases/code/${a.caseCode}` : a.href;
   return (
@@ -38,6 +39,9 @@ function Activity({ a, k, isDone, onToggle, open, setOpen }) {
           {a.points && <ul>{a.points.map((x) => <li key={x}>{x}</li>)}</ul>}
           {(LESSON_FIGURES[k] || []).map((slug) => <Figure key={slug} slug={slug} />)}
           {a.question && <p className={s.think}><b>Think: </b>{a.question}</p>}
+          {(a.kind === 'reflect' || (a.kind === 'lesson' && a.question)) && !a.soon && (
+            <HealersBox k={k} entries={entries} onSaved={() => { if (a.kind === 'reflect' && !isDone) onToggle(k); }} />
+          )}
           {a.questions && <ol>{a.questions.map((x) => <li key={x}>{x}</li>)}</ol>}
           {a.tutor && (
             <div className={s.tutor}>
@@ -66,6 +70,7 @@ export default function SessionPage({ params }) {
   const u = unitBySlug(p, params.unit);
   const se = u && u.sessions ? u.sessions.find((x) => x.slug === params.session) : null;
   const { done, me, toggle, err } = useCourseProgress();
+  const entries = useSessionEntries(p && u && se ? `${p.slug}/${u.slug}/${se.slug}` : null);
   const [open, setOpen] = useState(se?.activities?.[0]?.slug || null);
   if (!p || !u || !se) notFound();
 
@@ -91,7 +96,7 @@ export default function SessionPage({ params }) {
           <div className={s.activities}>
             {se.activities.map((a) => {
               const k = activityKey(p, u, se, a);
-              return <Activity key={a.slug} a={a} k={k} isDone={Boolean(done?.has(k))} onToggle={toggle} open={open === a.slug} setOpen={setOpen} />;
+              return <Activity key={a.slug} a={a} k={k} entries={entries} isDone={Boolean(done?.has(k))} onToggle={toggle} open={open === a.slug} setOpen={setOpen} />;
             })}
             <div className={s.pager}>
               {prev ? <Link href={`/courses/${p.slug}/${u.slug}/${prev.slug}`} className={`${r.btnGhost} ${r.small}`}><Icon name="back" size={15} /> Session {prev.n}</Link> : <span />}
